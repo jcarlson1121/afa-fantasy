@@ -1,6 +1,8 @@
 // Position-ordered team rosters. Kept separate from the large snapshot HTML.
 const enhancement = String.raw`<script>
 (() => {
+  // A deployed HTML file may already contain this enhancement. Never install twice.
+  if (document.querySelector('.afa-ppg-trigger')) return;
   // Live scoring configuration: changes affect rulesFor() before API data is scored.
   // Passing completions/attempts are neutral; WR and non-WR drops are neutral.
   if (typeof D !== 'undefined' && D.meta && D.meta.rules) {
