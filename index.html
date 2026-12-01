@@ -198,7 +198,19 @@ function applyLive(raw){
  for(const group of new Set(people.map(p=>p.group)))if(!groups.includes(group))groups.push(group);groups.sort((a,b)=>a==='ALL'?-1:b==='ALL'?1:groupRank(a)-groupRank(b));
  for(const group of new Set(people.map(p=>p.group))){const ps=people.filter(p=>p.group===group&&teamGP(p)>0),rates=ps.map(p=>p.points/teamGP(p));for(const p of ps){const rate=p.points/teamGP(p);p.rankPct=Number((100*rates.filter(x=>x<=rate).length/rates.length).toFixed(1));}}
  updateStats=function(){$('#stats').innerHTML=[['PLAYERS',P.length.toLocaleString()],['TEAMS',T.length],['COMPLETED GAMES',D.meta.games],['PLAYERS WITH BOX SCORES',P.filter(p=>p.games.length).length.toLocaleString()]].map(x=>`<div class="stat"><span class="muted small">${x[0]}</span><strong>${x[1]}</strong></div>`).join('')};
- updateStats();render();return {players:people.length,games:D.meta.games,matched,unmatched};
+ updateStats();
+ // Preserve the current reading position when live data rebuilds the view.
+ const scrollNodes=[...document.querySelectorAll('#view .tablewrap,#view .afa-team-top-list,#view .scorebar')];
+ const scrollPositions=scrollNodes.map(el=>({top:el.scrollTop,left:el.scrollLeft}));
+ const pageX=window.scrollX,pageY=window.scrollY;
+ const overlay=document.getElementById('overlay');
+ const overlayTop=overlay?overlay.scrollTop:0;
+ render();
+ const rebuilt=[...document.querySelectorAll('#view .tablewrap,#view .afa-team-top-list,#view .scorebar')];
+ rebuilt.forEach((el,i)=>{if(scrollPositions[i]){el.scrollTop=scrollPositions[i].top;el.scrollLeft=scrollPositions[i].left;}});
+ window.scrollTo(pageX,pageY);
+ if(overlay)overlay.scrollTop=overlayTop;
+ return {players:people.length,games:D.meta.games,matched,unmatched};
 }
 async function refreshLive(manual=false){
  if(liveBusy)return;liveBusy=true;document.getElementById('liveRefresh').disabled=true;liveState('loading','Checking Dynasty Tracker…');
@@ -402,7 +414,7 @@ if (location.protocol === 'file:') {liveState('fallback','Local preview · publi
     '.fantasyversus .playerline{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;padding:7px 0;}',
     '.playerline .afa-team-side{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;min-height:76px;background:linear-gradient(135deg,color-mix(in srgb,var(--afa-team-color) 32%,#131b30),color-mix(in srgb,var(--afa-team-color) 17%,#131b30));padding:10px 8px;border-radius:9px;}',
     '.playerline .afa-team-side.left{border-left:3px solid var(--afa-team-color);}',
-    '.playerline .afa-team-side.right{border-right:3px solid var(--afa-team-color);flex-direction:row-reverse;}',
+    '.playerline .afa-team-side.right{border-right:3px solid var(--afa-team-color);flex-direction:row;text-align:right;}',
     '.playerline .afa-team-side .afa-player-info{min-width:0;flex:1;}',
     '.playerline .afa-team-side .playername{color:#fff;text-shadow:0 1px 2px #000a;overflow-wrap:anywhere;}',
     '.playerline .afa-team-side .substats{color:#d4deee;font-weight:600;white-space:normal;}',
@@ -671,6 +683,10 @@ if (location.protocol === 'file:') {liveState('fallback','Local preview · publi
     '@media(max-width:550px){.afa-team-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}.afa-team-metric{padding:12px;}.afa-team-metric>strong{font-size:29px;}.afa-team-metric>span{font-size:10px;}.afa-team-ranking{font-size:11px;}.afa-team-ident img{width:55px;height:55px;}}'
   ].join('');
   document.head.appendChild(afaTeamHubCSS);
+  // Keep the roster and player detail scrollable, with independent game sides.
+  const afaReadingCSS=document.createElement('style');
+  afaReadingCSS.textContent='.gamewide .fantasyversus .playerline{grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%;}.gamewide .playerline .right.afa-team-side{flex-direction:row;}.gamewide .playerline .afa-scorecell{align-items:flex-end;}.tablewrap{max-width:100%;overflow:auto;-webkit-overflow-scrolling:touch;}.overlay.show{overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}.overlay.show .modal{flex-shrink:0;}';
+  document.head.appendChild(afaReadingCSS);
 
 })();
 </script></body></html>
