@@ -492,5 +492,5 @@ const enhancement = String.raw`<script>
 export async function onRequest(context) {
   const response=await context.next();
   if(!response.ok||!(response.headers.get('content-type')||'').includes('text/html'))return response;
-  return new HTMLRewriter().on('body',{element(el){el.append(enhancement,{html:true});}}).transform(response);
+  return new HTMLRewriter().on('body',{element(el){el.append(enhancement,{html:true});el.append("<style id=\"afa-center-score-alignment\">.gamewide .playerline .right.afa-team-side{flex-direction:row-reverse!important;}.gamewide .playerline .right.afa-team-side .afa-scorecell{align-items:flex-start;}</style>",{html:true});}}).transform(response);
 }
