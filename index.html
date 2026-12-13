@@ -54,6 +54,67 @@ header nav button{flex-shrink:0}
 #view .controls select{max-width:100%;min-width:0}
 #view .controls select:has(option[value="position"]){width:min(100%,340px);text-overflow:ellipsis}
 #afa-ppg-panel .afa-ppg-positions{flex-wrap:wrap}
+.overlay.show .tr-profile{width:min(850px,100%);max-width:100%;padding:0;background:#10172b;overflow:hidden}
+.tr-head{padding:28px 26px 21px;background:linear-gradient(115deg,color-mix(in srgb,var(--club) 55%,#0d1a34),#0a1225 95%);position:relative}
+.tr-head h2{margin:9px 32px 6px 0;font-size:clamp(25px,5vw,38px);letter-spacing:-1px;overflow-wrap:anywhere}
+.tr-head small,.tr-profile .tr-badge small,.tr-weeks small{color:#c2d3ed;font-size:11px;font-weight:750;letter-spacing:.06em;display:block}
+.tr-bio{color:#d8e6fa;font-size:14px}
+.tr-numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:24px}
+.tr-numbers b,.tr-weeks b{display:block;color:#fff;font-size:23px;margin:5px 0}
+.tr-tabs{display:flex;border-bottom:1px solid #33425f;background:#101b33}
+.tr-tabs button,.tr-table button,.tr-more button{background:none;border:0;color:#a2b7d6;font-weight:700}
+.tr-tabs button{flex:1;padding:16px 5px;border-bottom:3px solid transparent}
+.tr-tabs button[aria-pressed=true]{border-color:#6af1d8;color:#6af1d8}
+.tr-content{padding:20px 24px 26px}.tr-content h3{margin:6px 0 12px;font-size:18px}
+.tr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:10px}
+.tr-badge{background:#1a2540;border:1px solid #33425f;border-radius:14px;padding:14px;color:#c5d3e8}
+.tr-badge summary{display:flex;gap:12px;align-items:center;cursor:pointer}
+.tr-badge summary:after{content:'+';margin-left:auto}.tr-badge[open] summary:after{content:'−'}
+.tr-badge summary span{font-size:26px;filter:grayscale(1);opacity:.6}
+.tr-badge small{margin-top:5px}.tr-profile .tr-badge small{font-size:10px}
+.tr-earned{background:linear-gradient(120deg,#24453f,#192d40);border-color:#3e8c80;color:#fff}
+.tr-earned summary span{filter:none;opacity:1}.tr-profile .tr-earned small,.tr-table button{color:#75edd7}
+.tr-badge p,.tr-hint{font-size:13px;line-height:1.55;color:#b6c8e0}
+.tr-proof{color:#f5d285;font-size:13px;margin:7px 0}
+.tr-more{max-height:150px;overflow:auto;border-top:1px solid #405169;padding-top:6px}
+.tr-more button{display:block;text-align:left;font-size:12px;padding:6px;color:#cae7fb}
+.tr-more button:hover{text-decoration:underline}
+.tr-ribbon{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;color:#a9bcd5;font-size:13px}
+.tr-ribbon span{border-radius:8px;background:#233552;padding:8px;color:#fff}
+.tr-weeks,.tr-table{overflow-x:auto}.tr-weeks{display:flex;gap:10px;padding-bottom:10px;margin-bottom:16px}
+.tr-weeks button{min-width:142px;flex:1;background:#1c2d4b;border:1px solid #34476b;border-radius:12px;padding:15px 8px}
+.tr-weeks button:hover{border-color:#63dfc7}.tr-table table{min-width:100%;width:max-content;border-spacing:3px;border-collapse:separate}
+.tr-table td,.tr-table th{padding:9px;text-align:center;border:0;font-size:13px;white-space:nowrap;background:#1f2f4a;border-radius:5px}
+.tr-table td.tr-high{background:#285b50;color:#c9ffdd}.tr-table td.tr-low{background:#5c3445;color:#ffd8d8}
+@media(max-width:580px){.tr-grid{grid-template-columns:1fr}.tr-content,.tr-head{padding:16px}.tr-numbers{grid-template-columns:repeat(2,1fr)}.tr-tabs button{font-size:13px}}
+
+.tr-profile .gl-heading,.tr-profile .gl-key{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tr-profile .gl-heading{justify-content:space-between;margin:4px 0 14px}
+.gl-heading h3{margin:0;color:#d8e5fa}
+.gl-key{font-size:11px;color:#bccce0;font-weight:700}
+.gl-key span:before{display:inline-block;content:"";width:8px;height:8px;border-radius:50%;margin-right:5px;background:#ffe084}
+.gl-key span:first-child:before{background:#c6e2a4}.gl-key span:last-child:before{background:#ef9b9d}
+.tr-profile .gl-log{overflow:auto;max-height:58vh;overscroll-behavior:contain;padding-bottom:5px}
+.gl-log table{font-variant-numeric:tabular-nums;border-spacing:3px 4px}
+.gl-log.gl-log th,.gl-log.gl-log td{padding:0;height:34px;min-width:46px;color:#18243a;font-size:13px;font-weight:800;line-height:1.2;text-align:center}
+.gl-log.gl-log th{position:static;background:#10172b;color:#afc3e1;min-width:30px;padding:0 5px}
+.gl-log thead tr:first-child th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#91aace;height:24px}
+.gl-log thead tr:nth-child(2) th{font-size:11px;color:#f5f8ff;height:24px}
+.gl-log.gl-log .gl-opp{min-width:75px;background:#10172b}
+.gl-log .gl-opp button{color:#b7d9f8;font-size:12px}
+.gl-log .gl-info{display:block;width:100%;height:100%;font:inherit;color:inherit;border:0;border-radius:inherit;background:transparent;padding:0 6px}
+.gl-log .gl-info:hover,.gl-log .gl-info:focus{outline:2px solid white;outline-offset:-2px}
+.gl-log.gl-log .gl-score{background:#d4d5d9;color:#333943;min-width:59px}
+.gl-log.gl-log .gl-high{background:#c6e2a4}.gl-log.gl-log .gl-mid{background:#ffe084}.gl-log.gl-log .gl-low{background:#ef9b9d}
+.gl-log.gl-log .gl-missing,.gl-log.gl-log .gl-neutral{background:#303d55;color:#d2dced}
+.gl-readout,.gl-guide{line-height:1.5;font-size:12px;color:#b7cae4}
+.gl-readout{background:#1b2944;padding:10px 12px;border-radius:9px}
+.gl-guide summary{color:#77e6d6;cursor:pointer;font-weight:750}
+@media(max-width:600px){.gl-log.gl-log th,.gl-log.gl-log td{font-size:12px;min-width:39px;height:31px}.gl-log.gl-log th:first-child{min-width:24px}.gl-log.gl-log .gl-opp{min-width:57px}.gl-log .gl-info{padding:0 3px}.gl-log.gl-log .gl-score{min-width:48px}}
+.tr-profile .gl-log table .gl-space{width:14px;min-width:14px;max-width:14px;background:transparent;border:0;padding:0;pointer-events:none}
+.tr-profile .gl-log table thead tr:first-child th{font-weight:850;color:#dfebff}
+@media(max-width:600px){.tr-profile .gl-log table .gl-space{width:10px;min-width:10px;max-width:10px}}
+
 /* Mac score hub readability improvements */
 .gamewide .ld-board .ld-head{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;padding:10px 8px;font-size:14px;font-weight:800}
 .gamewide .ld-board .fantasyversus .playerline{align-items:stretch}
@@ -198,7 +259,7 @@ function teamDetail(g){const [a,b]=g.sides;const keys=[...new Set([...Object.key
 function recapDetail(g){return g.recap?`<h3>Game recap</h3><div class="news" style="white-space:pre-wrap">${esc(g.recap)}</div>`:'<div class="empty">No recap was included in this game.</div>'}
 // Use recorded football stats independently of fantasy scoring and roster matches.
 function leaderStats(cat,row){
-  const keys={passing:['yards','comp','attempts','tD','iNT'],rushing:['yards','carries','tD'],receiving:['yards','receptions','tD'],blocking:['pancakes'],defense:['sack','solo','assists','iNT','deflections','iNTYards','tFL']}[cat];
+  const keys={passing:['yards','comp','attempts','tD','iNT'],rushing:['yards','carries','tD'],receiving:['yards','receptions','tD','drops'],blocking:['pancakes','sacksAllowed'],kicking:['fGM','fGA'],punting:['punts','netYards'],kickReturn:['yards'],puntReturn:['yards'],defense:['sack','solo','assists','iNT','deflections','iNTYards','tFL']}[cat];
   if(!keys)return;
   const out={};
   for(const key of keys){
@@ -911,6 +972,250 @@ if (location.protocol === 'file:') {liveState('fallback','Local preview · publi
     afaSelectedTeam=String(sorted[teamIndex].id);
     render();
   },true);
+  const awards=[
+    ['👑','Position King','Rank first in fantasy points per team game at your position, using the Top 100 tiebreakers.'],
+    ['🔥','Heating Up','Improve fantasy points in each of the last three team games, with a recorded line in all three.'],
+    ['💎','Hidden Gem','75 OVR or lower and top 25 at your position after at least two team games.'],
+    ['🧱','Brick Wall','OT, OG or C with 10+ pancakes, two or more blocking reports and zero sacks allowed in those reports.'],
+    ['👹','QB Nightmare','Record at least four sacks this season. Half-sacks count.'],
+    ['🏝️','Ball Hawk','Intercept at least two passes on defense this season.'],
+    ['🍼','Freshman Phenomenon','Freshman or redshirt freshman in the top 25 at the position after two or more team games.'],
+    ['⚡','Boom or Bust','Four straight logged games with a peak at least twice the average and a low no higher than half. Average at least 5.'],
+    ['🎯','Mr. Reliable','Top 50 at the position with four straight logged games within 25% of their four-game average. Average at least 5.'],
+    ['📚','Record Holder','Hold or share a national single-game or season player record in the AFA record book, including positional fantasy records.'],
+    ['💩','BUM','Losing record after at least three games, plus one of these season marks — QB with 5+ picks on 60+ attempts and a 5%+ INT rate, HB under 3 yards per carry on 30+ carries, WR/TE with 4+ drops and no more than 2 catches per drop, lineman allowing 5+ sacks or kicker missing at least half of 4+ field goals.'],
+    ['👻','Gone Ghost','90+ OVR with three straight recorded games and below the median fantasy average among active players at the position. Investigate the role.'],
+    ['✅','Battle Tested','Average in the top quarter of active players at the position before the game, then match or beat that average against a team in the toughest fifth for points allowed to the position. Requires three previous games per team and 20 qualifying opponents.'],
+    ['🦄','The Unicorn','Reach two different season benchmarks — 400 pass yards, 100 rush yards, 100 receiving yards, 8 pancakes, 15 tackles, 3 sacks, 2 defensive picks, 4 deflections, 100 return yards or 4 made field goals.'],
+    ['🍔','The Sandwich Specialist','QB with at least three interceptions thrown in one game or four this season.']
+  ];
+  let awardCache=null;
+  function buildAwards(){
+    if(awardCache?.scores===D.scores)return awardCache;
+    const year=D.meta.currentYear||2025;
+    const people=new Map(P.map(p=>[p.id,p])),teams=new Map(T.map(t=>[String(t.id),t]));
+    const logs=new Map(),won=new Map(),holders=awards.map(()=>new Map()),games=new Map(),ranks=new Map();
+    const earn=(id,k,reason)=>{
+      if(!people.has(id))return;
+      if(!won.has(id))won.set(id,new Map());
+      const m=won.get(id);
+      if(!m.has(k))m.set(k,[]);
+      m.get(k).push(reason);holders[k].set(id,people.get(id));
+    };
+    for(const list of Object.values(afaRankings()))for(const r of list)ranks.set(r.id,r.rank);
+    for(const period of ['Single game','Season'])for(const kind of ['Fantasy','Football']){
+      const b=recordData(null,{period,kind,scope:'Players'});
+      b.lists.forEach((list,i)=>{
+        for(const r of list){
+          if(r.value!==list[0].value)break;
+          earn(r.pid,9,period+' · '+b.labels[i]+' · '+r.value+' ('+r.year+(period==='Single game'?', W'+r.logs[0].week:'')+')');
+        }
+      });
+    }
+    const finals=D.scores.filter(g=>g.played&&String(g.year??year)===String(year)).sort((a,b)=>+a.week-+b.week);
+    const rows=[];
+    for(const g of finals)g.sides.forEach((side,i)=>{
+      const tid=String(side.tid),opp=g.sides[1-i],against=String(opp.tid);
+      if(!games.has(tid))games.set(tid,[]);
+      games.get(tid).push(g);
+      for(const p of side.players){
+        const player=people.get(p.id);
+        if(!player||p.pts==null)continue;
+        const line={id:p.id,tid,against,group:player.group,week:+g.week,game:g.id,opp:opp.abbr,pts:p.pts,stats:p.leaders||{},win:String(g.winnerTid)===tid};
+        if(!logs.has(p.id))logs.set(p.id,[]);
+        logs.get(p.id).push(line);rows.push(line);
+      }
+    });
+    const cut=(values,f)=>values.sort((a,b)=>a-b)[Math.floor((values.length-1)*f)];
+    const med=new Map(positionOrder.map(pos=>[pos,cut(P.filter(p=>p.group===pos&&logs.has(p.id)).map(p=>playerPPG(p)),.5)]));
+    for(const week of new Set(finals.map(g=>+g.week))){
+      const prior=new Map([...games].map(([tid,gs])=>[tid,gs.filter(g=>+g.week<week).length]));
+      if([...prior.values()].filter(n=>n>=3).length<20)continue;
+      for(const pos of positionOrder){
+        const allowed=new Map(),totals=new Map();
+        for(const x of rows)if(x.group===pos&&x.week<week){
+          if(prior.get(x.tid)>=3)totals.set(x.id,(totals.get(x.id)||0)+x.pts/prior.get(x.tid));
+          if(prior.get(x.against)>=3&&!teams.get(x.against)?.abbr.startsWith('FCS')){
+            if(!allowed.has(x.against))allowed.set(x.against,new Map());
+            const byGame=allowed.get(x.against);
+            byGame.set(x.game,(byGame.get(x.game)||0)+x.pts);
+          }
+        }
+        const means=new Map([...allowed].filter(([,gs])=>gs.size>=3).map(([id,gs])=>[id,[...gs.values()].reduce((a,b)=>a+b,0)/gs.size]));
+        if(means.size<20)continue;
+        const tough=cut([...means.values()],.2),good=cut([...totals.values()],.75);
+        for(const x of rows)if(x.week===week&&x.group===pos&&totals.get(x.id)>0&&totals.get(x.id)>=good&&means.get(x.against)<=tough&&x.pts>=totals.get(x.id))
+          earn(x.id,12,'W'+week+' vs '+x.opp+' · '+x.pts.toFixed(2)+' pts vs '+totals.get(x.id).toFixed(2)+' prior average');
+      }
+    }
+    for(const [id,lines] of logs){
+      const p=people.get(id),t=teams.get(String(p.tid)),gp=teamGP(p),rank=ranks.get(id),pos=p.group;
+      const sum=(cat,key)=>lines.reduce((n,x)=>n+(x.stats[cat]?.[key]??0),0);
+      const last=n=>{const ids=games.get(String(p.tid))?.slice(-n)||[];const s=ids.map(g=>lines.find(x=>x.game===g.id)?.pts);return s.length===n&&s.every(Number.isFinite)?s:[]};
+      const three=last(3),four=last(4),avg=four.reduce((a,b)=>a+b,0)/4,ppg=playerPPG(p);
+      const sacks=sum('defense','sack'),ints=sum('defense','iNT'),pan=sum('blocking','pancakes'),allowed=sum('blocking','sacksAllowed');
+      const picks=sum('passing','iNT'),att=sum('passing','attempts'),carries=sum('rushing','carries'),yds=sum('rushing','yards'),drops=sum('receiving','drops'),rec=sum('receiving','receptions'),made=sum('kicking','fGM'),fg=sum('kicking','fGA');
+      const linePos=['OT','OG','C'].includes(pos),blocks=lines.filter(x=>x.stats.blocking);
+      const place=pos+' #'+rank;
+      if(rank===1&&ppg>0)earn(id,0,place+' · '+ppg.toFixed(2)+' per team game');
+      if(three[0]<three[1]&&three[1]<three[2])earn(id,1,three.map(n=>n.toFixed(2)).join(' → '));
+      if(gp>=2&&rank<=25&&ppg>0){
+        if(p.ovr!=null&&+p.ovr>0&&+p.ovr<=75)earn(id,2,p.ovr+' OVR · '+place);
+        if(/^(RS )?Fr$/i.test(p.class))earn(id,6,p.class+' · '+place);
+      }
+      if(linePos&&pan>=10&&blocks.length>=2&&blocks.every(x=>x.stats.blocking.sacksAllowed===0))earn(id,3,pan+' pancakes · 0 sacks allowed');
+      if(sacks>=4)earn(id,4,sacks+' sacks');
+      if(ints>=2)earn(id,5,ints+' interceptions');
+      if(avg>=5){
+        const trail=four.map(n=>n.toFixed(2)).join(' · ');
+        if(Math.max(...four)>=2*avg&&Math.min(...four)<=.5*avg)earn(id,7,trail);
+        if(rank<=50&&four.every(x=>Math.abs(x-avg)<=avg*.25))earn(id,8,trail);
+      }
+      if(t&&t.l>t.w&&gp>=3){
+        const reason=pos==='QB'&&att>=60&&picks>=5&&picks/att>=.05?picks+' INT on '+att+' attempts':
+          pos==='HB'&&carries>=30&&yds/carries<3?(yds/carries).toFixed(2)+' YPC on '+carries+' carries':
+          ['WR','TE'].includes(pos)&&drops>=4&&rec<=2*drops?drops+' drops · '+rec+' catches':
+          linePos&&allowed>=5?allowed+' sacks allowed':
+          pos==='K'&&fg>=4&&made<=fg/2?made+'/'+fg+' FG':'';
+        if(reason)earn(id,10,t.w+'–'+t.l+' · '+reason);
+      }
+      if(+p.ovr>=90&&three.length&&ppg<med.get(pos))earn(id,11,p.ovr+' OVR · '+ppg.toFixed(2)+' vs '+med.get(pos).toFixed(2)+' median');
+      const marks=[[sum('passing','yards'),400,'pass yards'],[yds,100,'rush yards'],[sum('receiving','yards'),100,'receiving yards'],[pan,8,'pancakes'],[sum('defense','tackles'),15,'tackles'],[sacks,3,'sacks'],[ints,2,'picks'],[sum('defense','deflections'),4,'deflections'],[sum('kickReturn','yards')+sum('puntReturn','yards'),100,'return yards'],[made,4,'FG']].filter(([n,m])=>n>=m);
+      if(marks.length>=2)earn(id,13,marks.map(([n,,label])=>n+' '+label).join(' · '));
+      if(pos==='QB'&&(picks>=4||lines.some(x=>x.stats.passing?.iNT>=3)))earn(id,14,picks+' INT thrown · '+Math.max(...lines.map(x=>x.stats.passing?.iNT||0))+' in one game');
+    }
+    return awardCache={scores:D.scores,won,holders,logs,ranks,people,games};
+  }
+  const logGroups=[
+    ['Passing','passing',[['comp','CMP'],['attempts','ATT'],['yards','YD'],['tD','TD'],['iNT','INT',-1]]],
+    ['Rushing','rushing',[['carries','ATT'],['yards','YD'],['ypc','YPC'],['tD','TD']]],
+    ['Receiving','receiving',[['receptions','REC'],['yards','YD'],['tD','TD'],['drops','DROP',-1]]],
+    ['Blocking','blocking',[['pancakes','PAN'],['sacksAllowed','SACKS ALW',-1]]],
+    ['Defense','defense',[['tackles','TKL'],['tFL','TFL'],['sack','SACK'],['iNT','INT'],['deflections','PD']]],
+    ['Kicking','kicking',[['fGM','FGM'],['fGA','FGA']]],
+    ['Punting','punting',[['punts','PUNTS'],['netYards','NET YD']]],
+    ['Kick return','kickReturn',[['yards','YD']]],
+    ['Punt return','puntReturn',[['yards','YD']]]
+  ];
+  const logLayout={
+    QB:['passing','rushing'], HB:['rushing','receiving'], FB:['rushing','receiving'],
+    WR:['receiving','rushing'], TE:['receiving','rushing'],
+    OT:['blocking'], OG:['blocking'], C:['blocking'],
+    DT:['defense'], EDGE:['defense'], OLB:['defense'], MLB:['defense'],
+    CB:['defense'], FS:['defense'], SS:['defense'],
+    K:['kicking'], P:['punting']
+  };
+  const categoriesByName=new Map(logGroups.map(group=>[group[1],group]));
+  function logSections(position){
+    return (logLayout[position]||[]).map(k=>categoriesByName.get(k));
+  }
+  const starterSlots={QB:1,HB:1,WR:3,TE:1,OT:2,OG:2,C:1,DT:2,EDGE:2,OLB:2,MLB:1,CB:2,FS:1,SS:1,K:1,P:1};
+  function logValue(line,cat,key){
+    const stats=line?.stats?.[cat];
+    if(key==='ypc')return stats?.carries>0&&Number.isFinite(stats.yards)?stats.yards/stats.carries:null;
+    // Only a matched performance can imply zero secondary volume.
+    if(line && !stats && logLayout[line.group]?.[1]===cat)return 0;
+    return stats?.[key]??null;
+  }
+  function logBand(value,avg,reverse=false){
+    const gap=(value-avg)*(reverse?-1:1),margin=Math.abs(avg)*.2;
+    return gap>margin?'high':gap< -margin?'low':'mid';
+  }
+  function weeklyBenchmarks(data){
+    if(data.weekly)return data.weekly;
+    const buckets=new Map(),weekly=new Map();
+    for(const lines of data.logs.values())for(const l of lines){
+      const key=l.group+'|'+l.week;
+      if(!buckets.has(key))buckets.set(key,[]);
+      buckets.get(key).push(l);
+    }
+    for(const rows of buckets.values()){
+      const pos=rows[0].group,teams=new Set(rows.map(x=>x.tid)).size;
+      const slots=Math.min(rows.length,teams*(starterSlots[pos]||1));
+      const green=Math.max(1,Math.round(slots*15/32)),yellow=Math.max(green,Math.round(slots*40/32));
+      const means=new Map();
+      for(const [,cat,fields] of logGroups)for(const [field] of fields){
+        let sum=0,denom=0,count=0;
+        for(const r of rows){
+          const v=logValue(r,cat,field);
+          if(!Number.isFinite(v))continue;
+          count++;
+          if(field==='ypc'){sum+=r.stats.rushing.yards;denom+=r.stats.rushing.carries;}
+          else{sum+=v;denom++;}
+        }
+        if(denom)means.set(cat+'.'+field,{avg:sum/denom,count});
+      }
+      const points=r=>+r.pts.toFixed(2);
+      rows.sort((a,b)=>points(b)-points(a));
+      let rank=0;
+      rows.forEach((r,i)=>{
+        if(!i||points(r)!==points(rows[i-1]))rank=i+1;
+        weekly.set(r,{rank,green,yellow,teams,slots,count:rows.length,means,band:rank<=green?'high':rank<=yellow?'mid':'low'});
+      });
+    }
+    data.weekly=weekly;
+    return weekly;
+  }
+  const oldPlayer=openPlayer;
+  openPlayer=function(id,section='Summary'){
+    const data=buildAwards(),p=data.people.get(id);
+    if(!p)return;
+    const t=teamMap[p.tid]||{},rank=data.ranks.get(id),earned=data.won.get(id)||new Map(),lines=data.logs.get(id)||[];
+    const color=/^#[0-9a-f]{6}$/i.test(t.color)?t.color:'#15508b';
+    const modal=$('#modal');
+    oldPlayer(id);
+    const previous=modal.innerHTML;
+    const numbers=previous.slice(previous.indexOf('<div class="numbers">'),previous.indexOf('<h3 class="sectiontitle">Weekly fantasy points'));
+    const stats=previous.slice(previous.indexOf('<h3 class="sectiontitle">Season statistics'));
+    const schedule=D.scores.filter(g=>g.sides.some(s=>String(s.tid)===String(p.tid))&&String(g.year??2025)===String(D.meta.currentYear??2025)).sort((a,b)=>a.week-b.week);
+    const recent=schedule.map(g=>{
+      const l=lines.find(x=>x.game===g.id);
+      const opp=g.sides.find(s=>String(s.tid)!==String(p.tid));
+      return {g,l,name:(String(g.homeTid)===String(opp?.tid)?'@ ':'vs ')+(opp?.abbr||'TBD')};
+    });
+    const medal=k=>'<span>'+awards[k][0]+' '+esc(awards[k][1])+'</span>';
+    const overview='<div class="tr-ribbon">'+([...earned.keys()].map(medal).join('')||'No trophies yet')+'</div><h3>Weekly fantasy points</h3><div class="tr-weeks">'+recent.map(({g,l,name})=>'<button data-tr-game="'+esc(g.id)+'"><small>W'+esc(g.week)+' · '+esc(name)+'</small><b>'+ (l?fmt2(l.pts):'—')+'</b><small>'+(l?(l.win?'WIN':'LOSS'):g.played?'NO LINE':'SCHEDULED')+'</small></button>').join('')+'</div><h3>Player details</h3>'+numbers+stats;
+    function gameLog(){
+      const benchmarks=weeklyBenchmarks(data);
+      const groups=logSections(p.group);
+      const spacer='<td class="gl-space" aria-hidden="true"></td>';
+      const detail=(cls,value,hint)=>'<td class="gl-'+cls+'"><button type="button" class="gl-info" title="'+esc(hint)+'" aria-label="'+esc(value+' · '+hint)+'">'+esc(value)+'</button></td>';
+      const dash='<td class="gl-missing">—</td>';
+      const content=recent.map(({g,l,name})=>{
+        const b=l&&benchmarks.get(l);
+        const rank=b?detail(b.band,b.rank,'Week '+l.week+' · '+p.group+' rank '+b.rank+' of '+b.count+' · '+b.teams+' teams · '+b.slots+' estimated starters · Green through '+b.green+', yellow through '+Math.min(b.yellow,b.count)) :dash;
+        const cells=groups.map(([,cat,fields])=>spacer+fields.map(([k,label,dir])=>{
+          const v=logValue(l,cat,k),ref=b?.means.get(cat+'.'+k);
+          if(!Number.isFinite(v)||!ref)return dash;
+          const band=ref.count<2?'neutral':logBand(v,ref.avg,dir===-1);
+          const hint='W'+l.week+' · '+p.group+' '+label+' average '+ref.avg.toFixed(2)+' · '+ref.count+' recorded lines'+(dir===-1?' · Lower is better':'')+(ref.count<2?' · No comparison':'');
+          return detail(band,k==='ypc'?v.toFixed(2):v,hint);
+        }).join('')).join('');
+        return '<tr><th scope="row">'+esc(g.week)+'</th><td class="gl-opp"><button data-tr-game="'+esc(g.id)+'">'+esc(name)+'</button></td>'+(l?'<td class="gl-score">'+fmt2(l.pts)+'</td>':dash)+rank+cells+'</tr>';
+      }).join('');
+      return '<div class="gl-heading"><h3>'+esc(D.meta.currentYear||2025)+' game log</h3><div class="gl-key"><span>Above</span><span>Average</span><span>Below</span></div></div>'+
+        '<div class="tr-table gl-log" tabindex="0" aria-label="Weekly stats by position"><table><thead><tr><th colspan="2"></th><th colspan="2">Fantasy</th>'+groups.map(([title,,fields])=>spacer+'<th colspan="'+fields.length+'">'+title+'</th>').join('')+'</tr><tr><th>WK</th><th>OPP</th><th>FPTS</th><th>RANK</th>'+groups.map(([,cat,fields])=>spacer+fields.map(([,label])=>'<th>'+label+'</th>').join('')).join('')+'</tr></thead><tbody>'+content+'</tbody></table></div>'+
+        '<p class="gl-readout" aria-live="polite">Tap a colored cell for its weekly '+esc(p.group)+' comparison. Ranks update as results come in.</p>'+
+        '<details class="gl-guide"><summary>How the colors work</summary><p>Gray shows fantasy points. Rank compares fantasy points within the same position and week. Tied scores share a rank. Each team with a recorded '+esc(p.group)+' line contributes '+(starterSlots[p.group]||1)+' estimated starting spot(s), capped at the number of recorded players. For every 32 spots, ranks 1–15 are green, 16–40 yellow, and 41 onward red. Cutoffs scale with the weekly field.</p><p>Other stats use the weekly position average for that column. Green means more than 20% above average and red more than 20% below. Lower is better for drops, sacks allowed and interceptions thrown. YPC uses total yards divided by total carries. Volume colors show usage. In a logged game, an absent secondary rushing or receiving line counts as zero volume. YPC stays blank without a carry. Dashes indicate unavailable values or games without a player line. A single observation stays neutral.</p></details>';
+    }
+    function shelf(){
+      return '<h3>Trophy case · '+earned.size+' of '+awards.length+'</h3><p class="tr-hint">Based on available box scores. Select a trophy to see its rule and other recipients. These awards update with the data.</p><div class="tr-grid">'+awards.map((a,k)=>k).sort((a,b)=>Number(earned.has(b))-Number(earned.has(a))).map(k=>{
+        const [icon,title,rule]=awards[k],others=[...data.holders[k].values()].filter(x=>x.id!==id).sort((a,b)=>playerPPG(b)-playerPPG(a));
+        return '<details class="tr-badge '+(earned.has(k)?'tr-earned':'')+'"><summary><span>'+icon+'</span><div><b>'+title+'</b><small>'+(earned.has(k)?'EARNED':'NOT EARNED')+' · '+data.holders[k].size+' IN AFA</small></div></summary><p>'+rule+'</p>'+(earned.get(k)||[]).map(reason=>'<div class="tr-proof">'+esc(reason)+'</div>').join('')+(others.length?'<div class="tr-more">'+others.map(x=>'<button data-tr-person="'+esc(x.id)+'">'+esc(x.name)+' · '+esc(x.abbr)+'</button>').join('')+'</div>':'')+'</details>';
+      }).join('')+'</div>';
+    }
+    modal.className='modal tr-profile';
+    modal.innerHTML='<div class="tr-head" style="--club:'+color+'"><button class="close" aria-label="Close" onclick="closeModal()">✕</button><small>'+esc(p.team)+' &nbsp; / &nbsp; '+esc(p.pos)+' &nbsp; / &nbsp; '+esc(p.class)+'</small><h2>'+esc(p.name)+'</h2><div class="tr-bio">'+esc(p.ovr??'—')+' OVR · '+esc(p.dev||'—')+' development · '+esc(t.w)+'–'+esc(t.l)+'</div><div class="tr-numbers">'+[['FANTASY PTS',fmt2(p.points)],['PTS / TEAM GAME',fmt2(playerPPG(p))],[p.group+' RANK',rank?'#'+rank:'—'],['TROPHIES',earned.size]].map(([label,n])=>'<div><small>'+esc(label)+'</small><b>'+n+'</b></div>').join('')+'</div></div><div class="tr-tabs">'+['Summary','Game Log','Trophies'].map(v=>'<button data-tr-tab="'+v+'" aria-pressed="'+(v===section)+'">'+v+'</button>').join('')+'</div><div class="tr-content">'+(section==='Trophies'?shelf():section==='Game Log'?gameLog():overview)+'</div>';
+    $('#overlay').scrollTop=0;
+    modal.scrollTop=0;
+    modal.querySelectorAll('.gl-info').forEach(b=>{
+      const explain=()=>{modal.querySelector('.gl-readout').textContent=b.title;};
+      b.onclick=explain;b.onfocus=explain;
+    });
+    modal.querySelectorAll('[data-tr-tab]').forEach(b=>b.onclick=()=>openPlayer(id,b.dataset.trTab));
+    modal.querySelectorAll('[data-tr-person]').forEach(b=>b.onclick=()=>openPlayer(b.dataset.trPerson,'Trophies'));
+    modal.querySelectorAll('[data-tr-game]').forEach(b=>b.onclick=()=>openScoreHub(b.dataset.trGame));
+  };
   const afaTeamHubCSS=document.createElement('style');
   afaTeamHubCSS.textContent=[
     '.afa-team-hub{display:flex;flex-direction:column;gap:16px;}',
