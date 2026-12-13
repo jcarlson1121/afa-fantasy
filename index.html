@@ -51,6 +51,9 @@ header nav button{flex-shrink:0}
 .afa-team-hub{min-width:0}
 @media(max-width:620px){.hub-tabs{gap:0}.hub-tabs button{flex:1;padding:11px 2px;font-size:12px}.rb-switch{flex:1}.rb-switch button{flex:1;font-size:12px;padding:8px 6px;white-space:nowrap}.rb-filters{gap:6px}.rb-heading h2{font-size:25px}}
 
+#view .controls select{max-width:100%;min-width:0}
+#view .controls select:has(option[value="position"]){width:min(100%,340px);text-overflow:ellipsis}
+#afa-ppg-panel .afa-ppg-positions{flex-wrap:wrap}
 /* Mac score hub readability improvements */
 .gamewide .ld-board .ld-head{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;padding:10px 8px;font-size:14px;font-weight:800}
 .gamewide .ld-board .fantasyversus .playerline{align-items:stretch}
@@ -117,25 +120,34 @@ for(const game of D.scores){
 const teamGP=p=>teamPlayedGames[String(p.tid)]||0;
 const playerPPG=p=>teamGP(p)>0?p.points/teamGP(p):null;
 let tab='scores',team='',pos='ALL',query='',sort='points';const $=s=>document.querySelector(s);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const num=n=>Number(n||0).toFixed(1);const teamMap=Object.fromEntries(T.map(t=>[t.id,t]));// Consistent fantasy position groups for saved and live data.
-const groupOrders=['QB','HB','WR','TE','OL','DT','EDGE','LB','CB','S','K','P','OTHER'];
+const positionOrder=['QB','HB','WR','TE','OT','OG','C','DT','EDGE','OLB','MLB','CB','FS','SS','K','P'];
+const groupOrders=[...positionOrder,'OTHER'];
 function fantasyGroup(position){
  const p=String(position||'').trim().toUpperCase().replace(/[.\s_-]+/g,'');
  if(p==='QB')return 'QB';
  if(['HB','RB','FB','TB'].includes(p))return 'HB';
  if(['WR','SLOT'].includes(p))return 'WR';
  if(['TE'].includes(p))return 'TE';
- if(['OL','LT','LG','C','RG','RT','OT','OG','G','T'].includes(p))return 'OL';
+ if(['LT','RT','OT','T'].includes(p))return 'OT';
+ if(['LG','RG','OG','G'].includes(p))return 'OG';
+ if(p==='C')return 'C';
  if(['DT','DT1','DT2','NT','IDL'].includes(p))return 'DT';
  if(['EDGE','LEDG','REDG','LE','RE','DE','RUSH'].includes(p))return 'EDGE';
- if(['LB','LOLB','ROLB','MLB','OLB','ILB','SAM','MIKE','WILL'].includes(p))return 'LB';
+ if(['SAM','WILL','OLB','LOLB','ROLB'].includes(p))return 'OLB';
+ if(['MIKE','MLB','ILB'].includes(p))return 'MLB';
  if(['CB','CB1','CB2','DB','NB'].includes(p))return 'CB';
- if(['S','FS','SS','SAF'].includes(p))return 'S';
+ if(p==='FS'||p==='SS')return p;
  if(['K','PK'].includes(p))return 'K';
  if(['P'].includes(p))return 'P';
  return 'OTHER';
 }
 const groupRank=g=>{const i=groupOrders.indexOf(fantasyGroup(g));return i<0?groupOrders.length:i};
 for(const player of P)player.group=fantasyGroup(player.pos||player.group);
+function updatePercentiles(people){
+ for(const p of people)p.rankPct=null;
+ for(const group of new Set(people.map(p=>p.group))){const ps=people.filter(p=>p.group===group&&teamGP(p)>0),rates=ps.map(p=>p.points/teamGP(p));for(const p of ps){const rate=p.points/teamGP(p);p.rankPct=Number((100*rates.filter(x=>x<=rate).length/rates.length).toFixed(1));}}
+}
+updatePercentiles(P);
 const groups=['ALL',...new Set(P.map(p=>p.group))].sort((a,b)=>a==='ALL'?-1:b==='ALL'?1:groupRank(a)-groupRank(b));const nActive=P.filter(p=>p.games.length).length;
 function updateStats(){ $('#stats').innerHTML=[['PLAYERS',P.length.toLocaleString()],['TEAMS',T.length],['COMPLETED GAMES',D.meta.games],['PLAYERS WITH BOX SCORES',nActive.toLocaleString()]].map(x=>`<div class="stat"><span class="muted small">${x[0]}</span><strong>${x[1]}</strong></div>`).join('')}
 function options(){return `<div class="controls"><input id="search" placeholder="Search players or teams…" value="${esc(query)}" oninput="query=this.value;renderTable()"><select id="pos" onchange="pos=this.value;renderTable()">${groups.map(g=>`<option ${pos===g?'selected':''}>${g}</option>`).join('')}</select><select onchange="sort=this.value;renderTable()"><option value="points" ${sort==='points'?'selected':''}>Total points</option><option value="avg" ${sort==='avg'?'selected':''}>Points per game</option><option value="hype" ${sort==='hype'?'selected':''}>Hype score</option><option value="ovr" ${sort==='ovr'?'selected':''}>Overall rating</option><option value="name" ${sort==='name'?'selected':''}>Player name</option></select></div>`}
@@ -290,7 +302,10 @@ function get(o,key){return o&&o[key]!==undefined&&o[key]!==null?o[key]:0}
 function normal(s){return String(s||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
 function sourceArray(a){return Array.isArray(a)?a.map(x=>x&&x.data?x.data:x):[]}
 const V2_RULES={"passing":{"yds":0.04,"td":4,"int":-3,"cmp":0.12,"att":-0.04},"rushing":{"yds":0.1,"td":6,"fum":-2,"bt":0.35,"twentyPlus":1.5},"receiving":{"rec":1,"yds":0.1,"td":6,"drops":-0.5,"wrDrops":-0.5},"defense":{"soloTkl":1.2,"astTkl":0.8,"tfl":2,"sacks":4,"int":8,"pd":3,"ff":3,"fr":3,"td":6,"intYds":0.04,"safety":4,"block":5},"blocking":{"pancakes":2.5,"sacksAllowed":-4},"kicking":{"fgm":3,"fgm39":0.5,"fgm49":1,"fgm50":2,"xpm":1,"fgb":-2,"xpb":-1,"miss29":-3,"miss39":-2,"miss49":-1,"miss50":0,"missXP":-2,"touchback":0.5},"punting":{"punts":0.5,"grossBaseline":35,"grossDelta":0.25,"netYds":0.01,"in20":4,"tb":-1,"block":-3},"kickReturn":{"td":6},"puntReturn":{"td":6},"positionMultipliers":{"QB":1,"HB":1,"WR":1,"TE":1.15,"OL":1,"DT":1.25,"EDGE":1.05,"LB":1.1,"CB":1.2,"S":1.2,"K":1.2,"P":1.15,"OTHER":1}};
+// Preserve scoring independently of the narrower ranking groups.
+const scoringGroup={OT:'OL',OG:'OL',C:'OL',OLB:'LB',MLB:'LB',FS:'S',SS:'S'};
 function rulesFor(cat,row,pos){
+ pos=scoringGroup[pos]||pos;
  const r=V2_RULES[cat]||{};
  const valid=k=>row!=null&&row[k]!==null&&row[k]!==undefined&&row[k]!==''&&typeof row[k]!=='boolean'&&Number.isFinite(Number(row[k]));
  const v=k=>valid(k)?Number(row[k]):0;
@@ -353,7 +368,7 @@ function applyLive(raw){
  // Update fixed lookup references; existing constants for map/group require a page reload after refresh.
  for(const k of Object.keys(teamMap))delete teamMap[k];for(const t of teams)teamMap[t.id]=t;
  for(const group of new Set(people.map(p=>p.group)))if(!groups.includes(group))groups.push(group);groups.sort((a,b)=>a==='ALL'?-1:b==='ALL'?1:groupRank(a)-groupRank(b));
- for(const group of new Set(people.map(p=>p.group))){const ps=people.filter(p=>p.group===group&&teamGP(p)>0),rates=ps.map(p=>p.points/teamGP(p));for(const p of ps){const rate=p.points/teamGP(p);p.rankPct=Number((100*rates.filter(x=>x<=rate).length/rates.length).toFixed(1));}}
+ updatePercentiles(people);
  updateStats=function(){$('#stats').innerHTML=[['PLAYERS',P.length.toLocaleString()],['TEAMS',T.length],['COMPLETED GAMES',D.meta.games],['PLAYERS WITH BOX SCORES',P.filter(p=>p.games.length).length.toLocaleString()]].map(x=>`<div class="stat"><span class="muted small">${x[0]}</span><strong>${x[1]}</strong></div>`).join('')};
  updateStats();
  // Preserve the current reading position when live data rebuilds the view.
@@ -472,19 +487,10 @@ if (location.protocol === 'file:') {liveState('fallback','Local preview · publi
     };
   }
 
-  // Position-specific total fantasy-point rankings, calculated from the active dataset.
+  // Position-specific fantasy points per team game rankings, calculated from the active dataset.
   // Rankings intentionally use existing scored points; they do not modify scoring or sync.
-  const afaPositions=['QB','HB','WR','TE','OL','DT','EDGE','LB','CB','S','K','P','OTHER'];
-  const afaPositionOf=p=>{
-    const raw=String((p && (p.group||p.pos))||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
-    if(['RB','FB','TB'].includes(raw))return 'HB';
-    if(['LT','LG','C','RG','RT','OT','OG'].includes(raw))return 'OL';
-    if(['LE','RE','LEDG','REDG','DE'].includes(raw))return 'EDGE';
-    if(['SAM','MIKE','WILL','MLB','OLB','ILB','LOLB','ROLB'].includes(raw))return 'LB';
-    if(['FS','SS','SAF'].includes(raw))return 'S';
-    if(['PK'].includes(raw))return 'K';
-    return afaPositions.includes(raw)?raw:'OTHER';
-  };
+  const afaPositions=groupOrders;
+  const afaPositionOf=p=>fantasyGroup(p?.pos||p?.group);
   function afaRankings(){
     const result={};
     afaPositions.forEach(pos=>result[pos]=[]);
@@ -494,6 +500,7 @@ if (location.protocol === 'file:') {liveState('fallback','Local preview · publi
       const total=Number(p.points);
       if(!Number.isFinite(games)||games<=0||!Number.isFinite(total))return;
       const position=afaPositionOf(p);
+      if(position==='OTHER')return;
       result[position].push({id:String(p.id),name:String(p.name||'Unknown'),team:String(p.abbr||p.team||''),games,points:total,ppg:total/games});
     });
     afaPositions.forEach(pos=>{
@@ -550,7 +557,7 @@ if (location.protocol === 'file:') {liveState('fallback','Local preview · publi
       panel.addEventListener('click',e=>{if(e.target===panel)panel.classList.remove('show');});
       document.addEventListener('keydown',e=>{if(e.key==='Escape')panel.classList.remove('show');});
       const menu=panel.querySelector('.afa-ppg-positions');
-      afaPositions.forEach(position=>{
+      positionOrder.forEach(position=>{
         const b=document.createElement('button');
         b.type='button';b.textContent=position;b.className='afa-ppg-position';b.dataset.position=position;
         b.addEventListener('click',()=>afaShowRankings(position));menu.appendChild(b);
@@ -590,29 +597,14 @@ if (location.protocol === 'file:') {liveState('fallback','Local preview · publi
     '@media(max-width:550px){.gamewide .gamehero .sidelogo,.gamewide .gamehero img.sidelogo{width:44px!important;height:44px!important;max-width:44px!important;max-height:44px!important;}.gamewide .gamehero{padding:12px 6px;}.gamewide .gamehero .bigscore{font-size:25px;}.fantasyversus .playerline{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px;}.playerline .afa-team-side{padding:8px 5px;gap:3px;min-height:68px;}.playerline .afa-team-side .playername{font-size:11px;}.playerline .afa-team-side .substats{font-size:9px;}.playerline .afa-scorecell{min-width:37px;gap:3px;}.playerline .afa-week-points{font-size:13px;}.playerline .afa-season-points{font-size:9px;}}'
   ].join('');
   document.head.appendChild(afaStyle);
-  const order = ['QB','HB','WR','TE','OL','DT','EDGE','LB','CB','S','K','P','OTHER'];
-  function group(position) {
-    const p=String(position||'').toUpperCase().trim().replace(/[.\s_-]+/g,'');
-    if(p==='QB')return 'QB';
-    if(['HB','RB','FB','TB'].includes(p))return 'HB';
-    if(['WR','SLOT'].includes(p))return 'WR';
-    if(p==='TE')return 'TE';
-    if(['OL','LT','LG','C','RG','RT','OT','OG','G','T'].includes(p))return 'OL';
-    if(['DT','DT1','DT2','NT','IDL'].includes(p))return 'DT';
-    if(['EDGE','LEDG','REDG','LE','RE','DE','RUSH'].includes(p))return 'EDGE';
-    if(['LB','LOLB','ROLB','MLB','OLB','ILB','SAM','MIKE','WILL'].includes(p))return 'LB';
-    if(['CB','CB1','CB2','DB','NB'].includes(p))return 'CB';
-    if(['S','FS','SS','SAF'].includes(p))return 'S';
-    if(['K','PK'].includes(p))return 'K';
-    if(p==='P')return 'P';
-    return 'OTHER';
-  }
+  const order=groupOrders;
+  const group=fantasyGroup;
   function rank(p){const i=order.indexOf(group(p.group||p.pos));return i<0?order.length:i;}
   if(typeof options!=='function'||typeof filtered!=='function')return;
   const baseOptions=options;
   options=function(){
     return baseOptions().replace('<option value="points"',
-      '<option value="position" '+(sort==='position'?'selected':'')+'>Position (QB → HB → WR → TE → OL → DT → EDGE → LB → CB → S → K → P)</option><option value="points"');
+      '<option value="position" '+(sort==='position'?'selected':'')+'>Position ('+positionOrder.join(' → ')+')</option><option value="points"');
   };
   const baseFiltered=filtered;
   filtered=function(){
@@ -701,28 +693,10 @@ if (location.protocol === 'file:') {liveState('fallback','Local preview · publi
     for(const ranks of Object.values(leaderboard)){
       for(const item of ranks)rankedByPlayer.set(String(item.id),item.rank);
     }
-    const offOrder=['QB','HB','FB','WR','TE','OL'];
-    const defOrder=['DL','LB','CB','S','K','P'];
+    const offOrder=positionOrder.slice(0,positionOrder.indexOf('DT'));
+    const defOrder=positionOrder.slice(offOrder.length);
     const offense=[],defense=[];
-    function position(player){
-      const raw=String(player.pos||player.group||'').trim().toUpperCase().replace(/[\s._-]+/g,'');
-      if(raw==='QB')return 'QB';
-      if(['HB','RB','TB'].includes(raw))return 'HB';
-      if(raw==='FB')return 'FB';
-      if(['WR','SLOT'].includes(raw))return 'WR';
-      if(raw==='TE')return 'TE';
-      if(['OL','LT','LG','C','RG','RT','OT','OG','T','G'].includes(raw))return 'OL';
-      if(['DT','NT','IDL','EDGE','LE','RE','DE','LEDG','REDG','RUSH'].includes(raw))return 'DL';
-      if(['LB','LOLB','ROLB','MLB','OLB','ILB','SAM','MIKE','WILL'].includes(raw))return 'LB';
-      if(['CB','NB','DB'].includes(raw))return 'CB';
-      if(['S','FS','SS','SAF'].includes(raw))return 'S';
-      if(['K','PK'].includes(raw))return 'K';
-      if(raw==='P')return 'P';
-      // Live source can provide broad position groups instead of individual slots.
-      const mapped=afaPositionOf(player);
-      if(mapped==='DT'||mapped==='EDGE')return 'DL';
-      return mapped==='OTHER'?null:mapped;
-    }
+    const position=afaPositionOf;
     for(const player of P){
       if(String(player.tid)!==String(teamId))continue;
       const rank=rankedByPlayer.get(String(player.id));
