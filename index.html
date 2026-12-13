@@ -15,6 +15,42 @@ main{max-width:1340px;padding:28px 30px 55px}.desktop-head{display:flex;justify-
 @media(max-width:900px){header{padding:0 16px;gap:12px}.tag{display:none}header nav{gap:0}nav button{padding:9px 10px}.stats{grid-template-columns:repeat(2,1fr)}main{padding:23px 16px}}
 @media(max-width:620px){header{height:auto;min-height:74px;flex-wrap:wrap;padding:12px 14px;gap:11px}.logo{font-size:17px!important}header nav{order:2;width:100%;justify-content:space-between}nav button{flex:1;font-size:11px;padding:9px 4px}nav button span{display:block;margin:4px 0 0}.desktop-head{margin:4px 0 22px}.desktop-head h1{font-size:26px}.desktop-head p{font-size:11px}.eyebrow{font-size:8px}.season-chip{font-size:10px;padding:9px}.stats{gap:9px}.stat{padding:12px 14px;min-height:80px}.stat strong{font-size:23px}.scoregrid{grid-template-columns:1fr}.modal.gamewide{padding:17px 12px}.gamehero{padding:20px 5px}.gamehero .bigscore{font-size:30px}.gamehero .teamlabel{font-size:12px}.fantasyversus,.playerline{grid-template-columns:minmax(0,1fr) 82px minmax(0,1fr)}.playerline .fantasyscore{font-size:12px}.scorepage-title{font-size:23px}}
 </style><style>
+header nav{overflow-x:auto;max-width:100%;min-width:0}
+header nav button{flex-shrink:0}
+.hub-tabs,.rb-filters,.rb-heading,.rb-switch{display:flex;align-items:center}
+.hub-tabs{border-bottom:1px solid #30435e;gap:12px}
+.hub-tabs button,.rb-switch button,.rb-entry button{background:none;border:0;color:#aebfd9;font:inherit;font-weight:700}
+.hub-tabs button{padding:13px 16px;border-bottom:3px solid transparent;font-size:14px}
+.hub-tabs button[aria-pressed=true]{color:#60edda;border-bottom-color:currentColor}
+.rb-heading{justify-content:space-between;gap:12px;flex-wrap:wrap;margin:10px 0 17px}
+.rb-kicker,.rb-count,.rb-label{font-size:11px;font-weight:850;letter-spacing:.1em;color:#72e6d3}
+.rb-count{color:#bfd0e9;letter-spacing:.03em}
+.rb-heading h2{margin:4px 0 0;font-size:30px;letter-spacing:-1px}
+.rb-filters{gap:10px;flex-wrap:wrap}
+.rb-switch{border:1px solid #324562;border-radius:11px;padding:4px;background:#0c1427}
+.rb-switch button{font-size:13px;padding:9px 15px;border-radius:7px}
+.rb-switch button[aria-pressed=true]{color:#072322;background:#60dfcc}
+.rb-note{font-size:12px;color:#a4b6d0;line-height:1.6;margin:15px 0}
+.rb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px;align-items:start}
+.rb-card{background:linear-gradient(130deg,#1b2b48,#101a30 80%);border:1px solid #314563;border-radius:15px;padding:16px;min-width:0}
+.rb-card .rb-label{position:static;display:flex;justify-content:space-between;align-items:center;padding:0 0 12px;height:auto;min-height:0;box-shadow:none;background:none;text-transform:uppercase;border-bottom:1px solid #334661}
+.rb-label span,.rb-place{color:#f5c868}
+.rb-entry{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:6px;align-items:center;padding:15px 0 8px;font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
+.rb-place{font-size:12px}
+.rb-entry strong{font-size:24px;letter-spacing:-.6px;color:white}
+.rb-holder{overflow-wrap:anywhere}
+.rb-holder small{display:block;margin-top:5px;color:#acbdd6;font-size:11px;font-weight:550}
+.rb-entry button{padding:0;text-align:left;color:inherit}
+.rb-entry button:hover,.rb-entry small button,.rb-log button,.rb-card summary:hover,.hub-tabs button:hover{color:#70e5d5}
+.rb-card summary{cursor:pointer;font-size:12px;color:#b1c5e0;padding:8px 0 2px}
+.rb-log{grid-column:2/-1}
+.rb-log div{display:flex;justify-content:space-between;font-size:12px;padding:6px 0}
+.rb-rest{border-top:1px solid #32415a;margin-top:8px}
+.rb-rest .rb-entry{font-size:13px;border-top:1px solid #30415c;margin-top:8px}
+.rb-rest .rb-entry strong{font-size:16px}
+.afa-team-hub{min-width:0}
+@media(max-width:620px){.hub-tabs{gap:0}.hub-tabs button{flex:1;padding:11px 2px;font-size:12px}.rb-switch{flex:1}.rb-switch button{flex:1;font-size:12px;padding:8px 6px;white-space:nowrap}.rb-filters{gap:6px}.rb-heading h2{font-size:25px}}
+
 /* Mac score hub readability improvements */
 .gamewide .ld-board .ld-head{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;padding:10px 8px;font-size:14px;font-weight:800}
 .gamewide .ld-board .fantasyversus .playerline{align-items:stretch}
@@ -105,10 +141,14 @@ function updateStats(){ $('#stats').innerHTML=[['PLAYERS',P.length.toLocaleStrin
 function options(){return `<div class="controls"><input id="search" placeholder="Search players or teams…" value="${esc(query)}" oninput="query=this.value;renderTable()"><select id="pos" onchange="pos=this.value;renderTable()">${groups.map(g=>`<option ${pos===g?'selected':''}>${g}</option>`).join('')}</select><select onchange="sort=this.value;renderTable()"><option value="points" ${sort==='points'?'selected':''}>Total points</option><option value="avg" ${sort==='avg'?'selected':''}>Points per game</option><option value="hype" ${sort==='hype'?'selected':''}>Hype score</option><option value="ovr" ${sort==='ovr'?'selected':''}>Overall rating</option><option value="name" ${sort==='name'?'selected':''}>Player name</option></select></div>`}
 function filtered(){let a=P.filter(p=>(!team||p.tid===team)&&(pos==='ALL'||p.group===pos)&&(!query||(p.name+' '+p.team+' '+p.pos).toLowerCase().includes(query.toLowerCase())));a.sort((a,b)=>sort==='name'?a.name.localeCompare(b.name):sort==='avg'?((playerPPG(b)??-999)-(playerPPG(a)??-999)):sort==='hype'?(b.hype??-1)-(a.hype??-1):sort==='ovr'?(b.ovr??0)-(a.ovr??0):b.points-a.points);return a}
 function renderTable(){let e=$('#rows');if(!e)return;let a=filtered();$('#count').textContent=`${a.length.toLocaleString()} players`;e.innerHTML=a.slice(0,400).map((p,i)=>`<tr><td class="muted">${i+1}</td><td><button onclick="openPlayer('${esc(p.id)}')">${esc(p.name)}</button><div class="muted small">${esc(p.team)}</div></td><td>${esc(p.pos)}</td><td>${p.ovr??'—'}</td><td>${teamGP(p)}</td><td class="score">${teamGP(p)?num(p.points):'—'}</td><td>${playerPPG(p)!==null?num(playerPPG(p)):'—'}</td><td><span class="pill">${p.hype??'—'}</span></td></tr>`).join('')||'<tr><td colspan="8" class="empty">No players match these filters.</td></tr>';$('#limit').textContent=a.length>400?'Showing first 400; narrow filters to see more.':''}
-function tablePage(){return `<div class="controls"><button class="btn" onclick="team='';render()">All teams</button>${team?`<strong>${esc(teamMap[team]?.name)}</strong>`:''}</div>${options()}<div class="muted small" id="count"></div><div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>#</th><th>Player</th><th>Pos</th><th>OVR</th><th>Team GP</th><th>PTS</th><th>PPG</th><th>Hype</th></tr></thead><tbody id="rows"></tbody></table></div><div class="note" id="limit"></div>`}
+function tablePage(embedded=false){return (embedded?'':`<div class="controls"><button class="btn" onclick="team='';render()">All teams</button>${team?`<strong>${esc(teamMap[team]?.name)}</strong>`:''}</div>`)+`${options()}<div class="muted small" id="count"></div><div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>#</th><th>Player</th><th>Pos</th><th>OVR</th><th>Team GP</th><th>PTS</th><th>PPG</th><th>Hype</th></tr></thead><tbody id="rows"></tbody></table></div><div class="note" id="limit"></div>`}
 function render(){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='teams'){$('#view').innerHTML=`<h2>All teams</h2><div class="controls"><input placeholder="Find a team…" oninput="filterTeams(this.value)"></div><div class="grid" id="teamgrid">${T.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(t=>`<button class="teamcard" data-name="${esc(t.name.toLowerCase())}" onclick="team='${t.id}';tab='players';query='';pos='ALL';render()">${t.logo?`<img src="${esc(t.logo)}" onerror="this.style.display='none'">`:''}<span><strong>${esc(t.name)}</strong><div class="muted small">${t.w}-${t.l} · ${P.filter(p=>p.tid===t.id).length} players</div></span></button>`).join('')}</div>`}else if(tab==='rules'){$('#view').innerHTML=`<h2>Fantasy scoring rules</h2><p class="muted">All position groups score from recorded player statistics. These are custom AFA fantasy points, not official Sleeper scoring. Defensive, offensive-line, and special-teams stats are intentionally included.</p>${Object.entries(D.meta.rules).map(([k,v])=>`<div class="panel" style="margin:10px 0"><strong>${esc(k.toUpperCase())}</strong><div class="note">${Object.entries(v).map(([s,n])=>`${esc(s)}: ${n>0?'+':''}${n}`).join(' · ')}</div></div>`).join('')}<div class="note">${D.meta.scoringVersion==='V2'?'AFA Fantasy V2 — live scoring. PPG = total points divided by team games played. Position multipliers apply to all recorded scoring events for that player. Punting gross distance = 0.25 × (gross yards − 35 × punts), if both fields are recorded. Kicking distance bonuses are added to the 3-point FG base. Blocked field goals retain the block penalty; additional distance-specific miss penalties are withheld when blocked distance is unknown. Invalid 20+ run counts exceeding recorded carries receive no bonus. Missing statistics are not inferred.':'Saved snapshot — original V1 scoring until live data is available. The older saved backup lacks raw fields required to calculate V2 accurately.'} Scores can be negative. Unmatched player/game records are not invented.</div>`}else{$('#view').innerHTML=`<h2>${tab==='leaders'?'Fantasy leaderboard':'League player directory'}</h2><p class="muted">Every position counts. Tap a player to open a profile with weekly points, breakdowns, hype and league coverage.</p>`+tablePage();renderTable()}}
 function filterTeams(v){document.querySelectorAll('.teamcard').forEach(e=>e.style.display=e.dataset.name.includes(v.toLowerCase())?'':'none')}
 function openPlayer(id){let p=P.find(x=>x.id===id);if(!p)return;let t=teamMap[p.tid]||{};let g=p.games.slice().sort((a,b)=>a.week-b.week),max=Math.max(1,...g.map(x=>Math.max(0,x.score)));let season=p.seasonStats||{};let statlines=Object.entries(season).filter(([k,v])=>v&&typeof v==='object'&&!Array.isArray(v)).map(([cat,v])=>`<div class="news"><b>${esc(cat.toUpperCase())}</b><div class="note">${Object.entries(v).filter(([k,n])=>typeof n==='number'&&n!==0).map(([k,n])=>`${esc(k)}: ${n}`).join(' · ')||'No nonzero stats'}</div></div>`).join('');$('#modal').innerHTML=`<button class="close" onclick="closeModal()">✕</button><div class="hero"><div class="avatar">${p.photo?`<img src="${esc(p.photo)}" onerror="this.parentNode.textContent='${esc(p.pos)}'">`:esc(p.pos)}</div><div><div class="muted small">${esc(p.team)} · ${esc(p.pos)} · ${esc(p.class)}</div><h2>${esc(p.name)}</h2><div class="muted small">${esc(p.dev)} development · ${esc(t.w)}-${esc(t.l)} team record</div></div></div><div class="numbers"><div class="number"><span class="small muted">FANTASY PTS</span><strong>${teamGP(p)?num(p.points):'—'}</strong></div><div class="number"><span class="small muted">PTS / TEAM GAME</span><strong>${playerPPG(p)!==null?num(playerPPG(p)):'—'}</strong></div><div class="number"><span class="small muted">HYPE / 10</span><strong>${p.hype??'—'}</strong></div><div class="number"><span class="small muted">OVERALL</span><strong>${p.ovr??'—'}</strong></div><div class="number"><span class="small muted">POSITION PCTL</span><strong>${p.rankPct??'—'}${p.rankPct!=null?'%':''}</strong></div><div class="number"><span class="small muted">TEAM GAMES</span><strong>${teamGP(p)}</strong></div></div><h3 class="sectiontitle">Weekly fantasy points</h3>${g.length?`<div class="bars">${g.map(x=>`<div class="barcol"><div class="bar" style="height:${Math.max(3,Math.max(0,x.score)/max*115)}px"></div><div class="barlabel">W${x.week}<br>${num(x.score)}</div></div>`).join('')}</div>${g.map(x=>`<div class="news"><strong>Week ${x.week} · vs ${esc(x.opponent)} · ${x.won?'W':'L'} · ${num(x.score)} pts</strong><div class="note">${Object.entries(x.parts).map(([k,v])=>`${esc(k)} ${num(v)}`).join(' · ')||'No scored categories'}</div></div>`).join('')}`:'<p class="muted">No matching game box score was found. No fantasy points have been assigned.</p>'}<h3 class="sectiontitle">Season statistics</h3>${statlines||'<p class="muted">No season statistics available.</p>'}<h3 class="sectiontitle">Player news & buzz</h3>${p.news.length?p.news.map(x=>`<div class="news"><div class="muted small">${esc(x.source)} · Week ${x.week}</div>${esc(x.text)}</div>`).join(''):'<div class="news muted">No player-specific posts found in the imported AFA social feed. No news has been invented.</div>'}<div class="note">PPG = total fantasy points ÷ games completed by the player's team, including weeks when the player recorded no fantasy points. Weekly logs only show matched player box scores. Season statistics can include entries not matched to a box score.</div>`;$('#overlay').classList.add('show')}
+const recordNav=document.createElement('button');
+recordNav.dataset.tab='records';
+recordNav.innerHTML='◇ <span>Records</span>';
+document.querySelector('nav button[data-tab="rules"]').before(recordNav);
 function closeModal(){$('#overlay').classList.remove('show')}document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;team='';query='';pos='ALL';render()});updateStats();render();
 </script><script>
 let scoresWeek=Math.max(...D.scores.filter(g=>g.played).map(g=>Number(g.week)||0)),scoreFilter='all',scoreSearch='',openGameId=null,gameMode='fantasy';
@@ -708,6 +748,99 @@ if (location.protocol === 'file:') {liveState('fallback','Local preview · publi
     }
     return {offense:html(offense,offOrder),defense:html(defense,defOrder)};
   }
+  let hubPage='Overview';
+  const bookState={period:'Single game',kind:'Football',scope:'Players'};
+  const footballFields=[
+    ['Passing yards','passing','yards'],['Rushing yards','rushing','yards'],['Receiving yards','receiving','yards'],
+    ['Pancakes','blocking','pancakes'],['Sacks','defense','sack'],['Tackles','defense','tackles'],
+    ['Deflections','defense','deflections'],['Interceptions','defense','iNT'],['Passing TDs','passing','tD'],
+    ['Rushing TDs','rushing','tD'],['Receiving TDs','receiving','tD'],['Receptions','receiving','receptions'],
+    ['Completions','passing','comp'],['Tackles for loss','defense','tFL']
+  ];
+  const teamFields=[['Points scored','score'],['Total offense','totalOffense'],['Passing yards','passingYards'],['Rushing yards','rushYards'],['First downs','firstDowns'],['Passing TDs','passTds'],['Rushing TDs','rushTds']];
+  function recordData(tid,state){
+    const season=state.period==='Season',fantasy=state.kind==='Fantasy',clubs=state.scope==='Teams';
+    const roster=new Map(P.map(p=>[String(p.id),p]));
+    const labels=fantasy?(clubs?['Team fantasy points']:['Fantasy points',...order.filter(x=>x!=='OTHER').map(x=>x+' fantasy points')]):(clubs?teamFields:footballFields).map(f=>f[0]);
+    const boards=labels.map(()=>new Map()),years=new Set();
+    let games=0;
+    for(const g of D.scores){
+      if(!g.played)continue;
+      const year=g.year??D.meta.currentYear??2025;
+      if(tid!=null&&!g.sides.some(s=>String(s.tid)===String(tid)))continue;
+      games++;years.add(year);
+      for(const [sideIndex,s] of g.sides.entries()){
+        if(tid!=null&&String(s.tid)!==String(tid))continue;
+        const opp=g.sides[1-sideIndex];
+        function add(i,v,p){
+          if(v==null||v===''||!Number.isFinite(Number(v)))return;
+          const key=JSON.stringify([year,s.tid,season?null:g.id,p?(p.id||normal(p.name)):null]);
+          const board=boards[i];
+          let entry=board.get(key);
+          if(!entry){
+            entry={name:p?p.name:s.name,pid:p?.id,abbr:s.abbr,tid:s.tid,year,value:0,logs:[]};
+            board.set(key,entry);
+          }
+          entry.value+=Number(v);
+          entry.logs.push({id:g.id,week:g.week,opp:opp.abbr,value:Number(v)});
+        }
+        if(clubs){
+          if(fantasy){if(s.fantasyCount>0)add(0,s.fantasyTotal);}
+          else teamFields.forEach(([,k],i)=>add(i,k==='score'?s.score:s.stats?.[k]));
+          continue;
+        }
+        for(const p of s.players||[]){
+          if(fantasy){
+            if(!p.id||p.pts==null)continue;
+            add(0,p.pts,p);
+            const pos=roster.get(String(p.id)),i=pos?order.indexOf(group(pos.pos||pos.group)):-1;
+            if(i>=0&&i+1<labels.length)add(i+1,p.pts,p);
+          }else{
+            const stats=p.leaders||Object.fromEntries(Object.entries(p.cats||{}).map(([cat,line])=>[cat,savedLeaderStats(cat,line)]));
+            footballFields.forEach(([,cat,key],i)=>add(i,stats[cat]?.[key],p));
+          }
+        }
+      }
+    }
+    const lists=boards.map(board=>[...board.values()].map(r=>({...r,value:+(Math.round(r.value*10000)/10000).toFixed(fantasy?2:4)}))
+      .filter(r=>r.value>0).sort((a,b)=>b.value-a.value||a.name.localeCompare(b.name)||a.year-b.year));
+    return {games,years:[...years].sort(),labels,lists};
+  }
+  function bookButtons(key,options){
+    return '<div class="rb-switch" role="group" aria-label="'+key+'">'+options.map(v=>'<button type="button" data-book="'+key+'" aria-pressed="'+(bookState[key]===v)+'">'+v+'</button>').join('')+'</div>';
+  }
+  function recordBook(t){
+    const {games,years,labels,lists}=recordData(t?.id,bookState);
+    const season=bookState.period==='Season',fantasy=bookState.kind==='Fantasy';
+    const num=n=>n.toLocaleString('en-US',{minimumFractionDigits:fantasy?2:0,maximumFractionDigits:fantasy?2:1});
+    function row(r,place){
+      const x=r.logs[0];
+      const person=r.pid?'<button data-afa-player="'+esc(r.pid)+'">'+esc(r.name)+'</button>':esc(r.name);
+      const grouped=/^FCS/.test(r.abbr)&&season?' · FCS group':'';
+      const where=(r.pid||r.name!==teamMap[r.tid]?.name?esc(r.abbr)+' · ':'')+esc(r.year)+grouped;
+      const gameLink=l=>'<button data-afa-game="'+esc(l.id)+'">W'+esc(l.week)+' vs '+esc(l.opp)+' ↗</button>';
+      const log=season?'<details class="rb-log"><summary>Game log</summary>'+r.logs.slice().sort((a,b)=>a.week-b.week).map(l=>'<div>'+gameLink(l)+'<b>'+num(l.value)+'</b></div>').join('')+'</details>':'';
+      return '<div class="rb-entry"><div class="rb-place">'+place+'</div><div class="rb-holder">'+person+'<small>'+where+' · '+(season?r.logs.length+' game'+(r.logs.length===1?'':'s'):gameLink(x))+'</small></div><strong>'+num(r.value)+'</strong>'+log+'</div>';
+    }
+    const cards=labels.map((label,i)=>{
+      const list=lists[i],first=list[0],ties=first?list.filter(r=>r.value===first.value).length:0;
+      const cutoff=list[9]?.value??0;
+      let place=1;
+      const rest=list.slice(1).filter(r=>r.value>=cutoff).map((r,j)=>{
+        if(r.value!==list[j].value)place=j+2;
+        return row(r,place);
+      }).join('');
+      return '<article class="rb-card"><div class="rb-label">'+label+(ties>1?'<span>'+ties+' tied</span>':'')+'</div>'+(first?row(first,1):'<p class="muted small">No positive mark recorded</p>')+(rest?'<details class="rb-rest"><summary>View standings</summary>'+rest+'</details>':'')+'</article>';
+    }).join('');
+    return '<section class="rb-book"><div class="rb-heading"><div><span class="rb-kicker">'+(t?esc(t.abbr)+' / PROGRAM':'AFA / NATIONAL')+'</span><h2>Record Book</h2></div><div class="rb-count">'+(years.length?years.join(' · ')+' &nbsp; / &nbsp; ':'')+games+' finals</div></div>'+
+      '<div class="rb-filters">'+bookButtons('period',['Single game','Season'])+bookButtons('kind',['Football','Fantasy'])+bookButtons('scope',['Players','Teams'])+'</div>'+
+      '<p class="rb-note">All available seasons · '+(season?'Totals by season, including seasons in progress. ':'Select a matchup to open the game hub. ')+(fantasy?'Only matched fantasy scores count. ':'Only recorded stats count. ')+'Standings include the top 10 and ties.'+(season&&bookState.scope==='Teams'&&(!t||/^FCS/.test(t.abbr))?' FCS groups combine games under the same tracker name.':'')+'</p>'+
+      (games?'<div class="rb-grid">'+cards+'</div>':'<p class="empty">Records will appear after the first final.</p>')+'</section>';
+  }
+  function hubTabs(){
+    return '<div class="hub-tabs">'+['Overview','Roster','Schedule','Records'].map(v=>'<button type="button" data-hub="'+v+'" aria-pressed="'+(hubPage===v)+'">'+v+'</button>').join('')+'</div>';
+  }
+
   function afaTeamHub(){
     const t=T.find(t=>String(t.id)===String(afaSelectedTeam));
     if(!t){afaSelectedTeam=null;return;}
@@ -731,6 +864,10 @@ if (location.protocol === 'file:') {liveState('fallback','Local preview · publi
               '<p>'+esc(t.abbr)+' · '+t.w+'–'+t.l+' · '+m.games+' completed game'+(m.games===1?'':'s')+'</p></div>'+
           '</div>'+
         '</div>'+
+        hubTabs()+
+        (hubPage==='Roster'?tablePage(true):
+         hubPage==='Records'?recordBook(t):
+         hubPage==='Schedule'?scheduleHTML():
         '<div class="afa-team-metric-grid">'+
           '<div class="afa-team-metric"><span>OFFENSE · YARDS / GAME</span><strong>'+afaFmtRealYPG(m.offense)+'</strong>'+
             '<div class="afa-team-ranking">'+rankText(m.offRank)+'</div>'+
@@ -740,9 +877,10 @@ if (location.protocol === 'file:') {liveState('fallback','Local preview · publi
             '<div class="afa-team-top-list"><h4>Top 100 Players</h4>'+top.defense+'</div></div>'+
         '</div>'+
         '<p class="muted small afa-team-explain">Actual football yards, not fantasy points. Offense = yards gained ÷ completed games with offensive yardage; defense = opponents’ yards gained ÷ completed games with opponent yardage. Games without those team stats are excluded from that average. Lower is better for defense.</p>'+
-        leaderDetail(null,t)+
-        '<div class="afa-team-hub-actions"><button class="btn" type="button" data-afa-action="roster">View roster · '+rosterCount+' players</button></div>'+
-        '<div class="afa-team-hub-section"><h3>Game Hubs</h3><p class="muted small">Open any matchup for Season Leaders, Fantasy Stats, Team Stats or Game Recap.</p>'+
+        leaderDetail(null,t))+'</div>';
+    if(hubPage==='Roster')renderTable();
+    function scheduleHTML(){
+      return         '<div class="afa-team-hub-section"><h3>Game Hubs</h3><p class="muted small">Open any matchup for Season Leaders, Fantasy Stats, Team Stats or Game Recap.</p>'+
         '<div class="scoregrid">'+games.map(g=>{
           const a=g.sides[0],b=g.sides[1];
           return '<button type="button" class="matchcard" data-afa-game="'+esc(g.id)+'">'+
@@ -750,22 +888,38 @@ if (location.protocol === 'file:') {liveState('fallback','Local preview · publi
             [a,b].map(s=>'<div class="matchside '+(isWinner(g,s)?'win':'')+'">'+safeLogo(s)+'<strong>'+esc(s.name)+'</strong><span class="points">'+(g.played?(s.score??'—'):'—')+'</span></div>').join('')+
             (g.played?'<div class="teamfp"><span>Fantasy pts · '+esc(a.abbr)+' '+fmt2(a.fantasyTotal)+'</span><span>'+esc(b.abbr)+' '+fmt2(b.fantasyTotal)+'</span></div>':'<div class="teamfp">Box score not recorded yet</div>')+
           '</button>';
-        }).join('')+'</div>'+(games.length?'':'<div class="empty">No games scheduled or recorded.</div>')+'</div>'+
-      '</div>';
+        }).join('')+'</div>'+(games.length?'':'<div class="empty">No games scheduled or recorded.</div>')+'</div>';
+    }
   }
   // Keep all previous rendering, including scores, player pages and scoring rules.
   const afaRenderBeforeTeamHub=render;
   render=function(){
+    if(tab==='records'){
+      document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+      document.getElementById('view').innerHTML=recordBook(null);
+      return;
+    }
     afaRenderBeforeTeamHub();
     if(tab==='teams'&&afaSelectedTeam!==null)afaTeamHub();
   };
   document.addEventListener('click',e=>{
-    const nav=e.target.closest('nav button[data-tab="teams"]');
-    if(nav){afaSelectedTeam=null;return;}
+    const nav=e.target.closest('nav button[data-tab]');
+    if(nav){afaSelectedTeam=null;hubPage='Overview';return;}
     const back=e.target.closest('[data-afa-action="back"]');
-    if(back){e.preventDefault();afaSelectedTeam=null;tab='teams';render();return;}
-    const roster=e.target.closest('[data-afa-action="roster"]');
-    if(roster){e.preventDefault();team=String(afaSelectedTeam);afaSelectedTeam=null;tab='players';pos='ALL';query='';render();return;}
+    if(back){e.preventDefault();afaSelectedTeam=null;hubPage='Overview';team='';tab='teams';render();return;}
+    const section=e.target.closest('[data-hub]');
+    if(section){
+      hubPage=section.dataset.hub;
+      team=hubPage==='Roster'?String(afaSelectedTeam):'';
+      if(team){pos='ALL';query='';sort='position';}
+      afaTeamHub();return;
+    }
+    const filter=e.target.closest('[data-book]');
+    if(filter){
+      bookState[filter.dataset.book]=filter.textContent;
+      if(tab==='records')render();else afaTeamHub();
+      return;
+    }
     const player=e.target.closest('[data-afa-player]');
     if(player){e.preventDefault();openPlayer(player.getAttribute('data-afa-player'));return;}
     const game=e.target.closest('[data-afa-game]');
@@ -779,6 +933,7 @@ if (location.protocol === 'file:') {liveState('fallback','Local preview · publi
     const teamIndex=cards.indexOf(card);
     const sorted=T.slice().sort((a,b)=>a.name.localeCompare(b.name));
     if(teamIndex<0||!sorted[teamIndex])return;
+    hubPage='Overview';
     afaSelectedTeam=String(sorted[teamIndex].id);
     render();
   },true);
