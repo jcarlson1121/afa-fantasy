@@ -115,6 +115,65 @@ header nav button{flex-shrink:0}
 .tr-profile .gl-log table thead tr:first-child th{font-weight:850;color:#dfebff}
 @media(max-width:600px){.tr-profile .gl-log table .gl-space{width:10px;min-width:10px;max-width:10px}}
 
+.lb-board{--mint:#61ead4;--line:#2c3b58;--slate:#9cb0cd;min-width:0}
+.lb-board .lb-banner,.lb-board .lb-meta,.lb-board .lb-pager,.lb-board .lb-name{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lb-board .lb-banner{flex-wrap:wrap;margin:8px 0 18px}
+.lb-board h2{margin:0;font-size:clamp(23px,3vw,32px);letter-spacing:-.035em;color:#f5f9ff}
+.lb-board .lb-banner p,.lb-board .lb-foot{color:var(--slate);font-size:12px;line-height:1.5;margin:6px 0 0}
+.lb-board .lb-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.lb-board label{color:var(--slate);font-size:10px;letter-spacing:1.2px;font-weight:850;text-transform:uppercase;display:grid;gap:6px;min-width:0}
+.lb-board select,.lb-board input{font-size:14px;min-width:0;width:100%;padding:10px 12px;color:#edf5ff;background:#101c32;border:1px solid #344867;border-radius:9px;font-weight:650}
+.lb-board .lb-picks{background:#111c32;border:1px solid var(--line);border-radius:15px;padding:0 15px;margin-bottom:18px}
+.lb-board .lb-tabs{display:flex;gap:5px;flex-wrap:wrap;padding:11px 0}
+.lb-board .lb-tabs+.lb-tabs{border-top:1px solid var(--line)}
+.lb-board .lb-tabs button,.lb-board .lb-pager button,.lb-board .lb-reset{font-size:13px;font-weight:750;padding:9px 12px;border:1px solid transparent;border-radius:8px;background:transparent;color:#b5c6e0}
+.lb-board .lb-tabs button:hover,.lb-board .lb-reset:hover{background:#243451;color:white}
+.lb-board .lb-tabs button[aria-pressed=true]{color:#092633;background:var(--mint)}
+.lb-board .lb-pos button{padding:7px 11px;font-size:12px;border-color:#2c405f}
+.lb-board .lb-pos button[aria-pressed=true]{background:#163e47;border-color:#409d98;color:#83ffeb}
+.lb-board .lb-meta{margin-bottom:12px;flex-wrap:wrap}
+.lb-board .lb-meta input{width:min(270px,100%);font-weight:450}
+.lb-board .lb-meta b{font-size:14px;color:#e0ebfa}
+.lb-board .lb-meta small{font-size:12px;color:var(--slate);margin-left:9px}
+.lb-board .lb-table{overflow:auto;max-height:68vh;scrollbar-color:#465f80 #11192d}
+.lb-board .lb-table table{border-spacing:0;border-collapse:separate;min-width:720px;width:100%;font-variant-numeric:tabular-nums}
+.lb-board .lb-table th{position:sticky;top:0;z-index:1;text-align:left;white-space:nowrap;background:#1a2944;padding:14px;color:#a8bddc}
+.lb-board .lb-table td{padding:12px 14px;font-size:14px;white-space:nowrap;border-bottom:1px solid #24324c;color:#c7d6ee}
+.lb-board .lb-table tr:hover td{background:#1a2b46}
+.lb-board .lb-table .lb-number{text-align:right}
+.lb-board .lb-table .lb-main{color:var(--mint);font-weight:850;font-size:16px;text-align:right;background:#142838}
+.lb-board .lb-table th.lb-main{background:#1a3948;font-size:11px}
+.lb-board .lb-table td.lb-rank{width:45px;color:#94a9c6;font-weight:800}
+.lb-board .lb-table td.lb-gold{color:#ffd472}
+.lb-board .lb-name{justify-content:flex-start;text-align:left;white-space:normal;min-width:160px}
+.lb-board .lb-name span{display:grid;gap:3px}
+.lb-board .lb-name small{font-size:11px;color:var(--slate);font-weight:500}
+.lb-board .lb-name{gap:9px}
+.lb-board .lb-logo{width:28px;height:28px;flex:none;display:grid;place-items:center;font-style:normal}
+.lb-board .lb-logo img{display:block;width:100%;height:100%;object-fit:contain}
+.lb-board .lb-logo b{font-size:9px;color:var(--mint);font-weight:800}
+.lb-board .lb-logo img+b{display:none}
+.lb-board .lb-name:hover span{color:var(--mint)}
+.lb-board .lb-pager{margin:11px 0;color:var(--slate);font-size:12px}
+.lb-board .lb-pager button{border-color:var(--line);background:#19263e}
+.lb-board .lb-pager button:disabled{opacity:.35;cursor:default}
+.lb-board .lb-reset{color:var(--mint)}
+@media(max-width:720px){
+.lb-board .lb-tools{display:grid;grid-template-columns:1fr 1.25fr;width:100%;gap:6px}
+.lb-board .lb-tools select{font-size:13px;padding:10px 6px}
+.lb-board .lb-tools .lb-reset{grid-column:1/-1;justify-self:end;padding:0}
+.lb-board .lb-tabs button,.lb-board .lb-pos button{padding:8px;font-size:12px}
+.lb-board .lb-picks{padding:0 8px}
+.lb-board .lb-meta input{width:100%}
+.lb-board .lb-table table{min-width:600px}
+.lb-board .lb-table td,.lb-board .lb-table th{padding:10px 7px;font-size:12px}
+.lb-board .lb-logo{width:22px;height:22px}
+.lb-board .lb-logo b{font-size:7px}
+.lb-board .lb-name{gap:6px;min-width:135px;max-width:165px}
+.lb-board .lb-table .lb-main{font-size:14px}
+}
+#lb-results{scroll-margin-top:130px}
+
 /* Mac score hub readability improvements */
 .gamewide .ld-board .ld-head{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;padding:10px 8px;font-size:14px;font-weight:800}
 .gamewide .ld-board .fantasyversus .playerline{align-items:stretch}
@@ -424,6 +483,7 @@ function applyLive(raw){
  for(const p of people)p.points=Math.round(p.points*10000)/10000;
  // Data arrays are mutated in place so existing page handlers still reference current data.
  P.splice(0,P.length,...people);T.splice(0,T.length,...teams);D.scores=scores;
+ D.meta.conferences=root.customConferences||sourceArray(raw.seasons).find(x=>String(x.year)===String(root.currentYear))?.customConferences||{};
  D.meta.games=scores.filter(g=>g.played).length;D.meta.matched=matched;D.meta.unmatched=unmatched;D.meta.source='Dynasty Tracker direct public API';D.meta.sourceWeek=root.currentWeek;D.meta.currentYear=root.currentYear??2025;D.meta.rules=V2_RULES;D.meta.scoringVersion='V2';
  for(const k of Object.keys(teamPlayedGames))delete teamPlayedGames[k];for(const g of scores)if(g.played)for(const s of g.sides)teamPlayedGames[s.tid]=(teamPlayedGames[s.tid]||0)+1;
  // Update fixed lookup references; existing constants for map/group require a page reload after refresh.
@@ -927,8 +987,136 @@ if (location.protocol === 'file:') {liveState('fallback','Local preview · publi
     }
   }
   // Keep all previous rendering, including scores, player pages and scoring rules.
+  const lbDefaults={conference:'',position:'',period:'season',metric:'points',search:'',page:0};
+  const lb={...lbDefaults};
+  const lbFields=[['Fantasy points'],['Points per team game'],...footballFields,['Rushing attempts','rushing','carries'],['Pass attempts','passing','attempts'],['Interceptions thrown','passing','iNT'],['Sacks allowed','blocking','sacksAllowed'],['Field goals made','kicking','fGM'],['Net punt yards','punting','netYards'],['Kick return yards','kickReturn','yards'],['Punt return yards','puntReturn','yards']];
+  const lbMetrics=lbFields.map(([title,cat,field],i)=>({title,cat,field,key:i===0?'points':i===1?'ppg':cat+'.'+field}));
+  const lbOrder=['ACC','American','Sun Belt','Conference USA','SEC','MAC','Big 10','Big 12','Mountain West','PAC 12','Independents'];
+  function lbLogo(team){
+    const badge='<b aria-hidden="true">'+esc(team.abbr)+'</b>';
+    const img=team.logo?'<img src="'+esc(team.logo)+'" alt="" referrerpolicy="no-referrer" onerror="this.remove()">':'';
+    return '<i class="lb-logo">'+img+badge+'</i>';
+  }
+  let lbCache=null;
+  function leaderboardData(){
+    if(lbCache?.source===D.scores)return lbCache;
+    const teams=new Map(T.map(t=>[String(t.id),t])),players=new Map(P.map(p=>[String(p.id),p]));
+    const confs=new Map(),labels=[];
+    for(const [sourceName,members] of Object.entries(D.meta.conferences||{})){
+      if(!Array.isArray(members))continue;
+      const name=({'Big Ten':'Big 10','Pac-12':'PAC 12',Independent:'Independents'})[sourceName]||sourceName;
+      labels.push(name);
+      for(const abbr of members)confs.set(abbr==='SYR'?'CUSE':abbr,name);
+    }
+    const order=n=>lbOrder.includes(n)?lbOrder.indexOf(n):lbOrder.length;
+    labels.sort((a,b)=>order(a)-order(b));
+    const periods=new Map(),weeks=new Set();
+    function group(key){
+      if(!periods.has(key))periods.set(key,{entries:new Map(),gp:new Map(),finals:[]});
+      return periods.get(key);
+    }
+    group('season');
+    for(const g of D.scores){
+      if(+g.year!==+(D.meta.currentYear||2025)&&g.year!=null)continue;
+      if(!g.played)continue;
+      weeks.add(+g.week);
+      for(const scope of [group('season'),group(String(+g.week))]){
+        scope.finals.push(g);
+        for(const [i,side] of g.sides.entries()){
+          const tid=String(side.tid),team=teams.get(tid);
+          scope.gp.set(tid,(scope.gp.get(tid)||0)+1);
+          for(const row of side.players||[]){
+            const p=players.get(String(row.id));
+            if(!p||row.pts==null||!team)continue;
+            if(!scope.entries.has(p.id))scope.entries.set(p.id,{p,team,tid,conference:confs.get(team.abbr)||'',points:0,stats:{},opponents:[]});
+            const item=scope.entries.get(p.id);
+            item.points+=row.pts;
+            item.opponents.push(g.sides[1-i].abbr);
+            const stats=row.leaders||Object.fromEntries(Object.entries(row.cats||{}).map(([c,line])=>[c,savedLeaderStats(c,line)]));
+            for(const {key,cat,field} of lbMetrics.slice(2)){
+              const v=stats[cat]?.[field];
+              if(Number.isFinite(v))item.stats[key]=(item.stats[key]||0)+v;
+            }
+          }
+        }
+      }
+    }
+    for(const scope of periods.values())for(const item of scope.entries.values()){
+      item.points=Math.round(item.points*10000)/10000;
+      item.gp=scope.gp.get(item.tid);
+      item.ppg=item.points/item.gp;
+    }
+    lbCache={source:D.scores,periods,labels,confs,teams,weeks:[...weeks].sort((a,b)=>a-b)};
+    return lbCache;
+  }
+  function lbResults(){
+    const db=leaderboardData(),scope=db.periods.get(lb.period)||db.periods.get('season');
+    const metric=lbMetrics.find(m=>m.key===lb.metric)||lbMetrics[0];
+    const count=lb.conference?scope.finals.filter(g=>g.sides.some(s=>db.confs.get(s.abbr)===lb.conference)).length:scope.finals.length;
+    const rows=[];
+    for(const e of scope.entries.values()){
+      if(lb.conference&&e.conference!==lb.conference||lb.position&&e.p.group!==lb.position)continue;
+      const value=metric.cat?e.stats[metric.key]:e[metric.key];
+      if(!Number.isFinite(value))continue;
+      rows.push({...e,value});
+    }
+    rows.sort((a,b)=>b.value-a.value||b.points-a.points||a.p.name.localeCompare(b.p.name)||String(a.p.id).localeCompare(String(b.p.id)));
+    rows.forEach((e,i)=>e.place=i&&rows[i-1].value===e.value?rows[i-1].place:i+1);
+    const q=normal(lb.search);
+    return {count,metric,rows:q?rows.filter(e=>normal([e.p.name,e.team.name,e.team.abbr].join(' ')).includes(q)):rows};
+  }
+  function lbTable(){
+    const {count,metric,rows}=lbResults(),weekly=lb.period!=='season';
+    const pages=Math.max(1,Math.ceil(rows.length/50));
+    lb.page=Math.max(0,Math.min(lb.page,pages-1));
+    const start=lb.page*50;
+    const heading=(lb.conference||'All teams')+' · '+(lb.position||'All positions')+' · '+(weekly?'Week '+lb.period:'Entire season');
+    const extra=metric.cat?'<th class="lb-number">FPTS</th><th class="lb-number">PPG</th>':'<th class="lb-number">'+(lb.metric==='points'?'PPG':'FPTS')+'</th>';
+    const body=rows.slice(start,start+50).map(e=>{
+      const main=metric.cat?e.value.toLocaleString('en-US'):fmt2(e.value);
+      return '<tr><td class="lb-rank '+(e.place<=3?'lb-gold':'')+'">'+e.place+'</td><td><button type="button" class="lb-name" data-afa-player="'+esc(e.p.id)+'">'+lbLogo(e.team)+'<span>'+esc(e.p.name)+'<small>'+esc(e.team.name)+' · '+esc(e.p.pos)+'</small></span></button></td><td class="lb-main">'+main+'</td><td>'+esc(e.p.group)+'</td><td>'+esc(e.conference||'—')+'</td><td>'+esc(weekly?e.opponents.join(', '):e.gp)+'</td>'+
+        (metric.cat?'<td class="lb-number">'+fmt2(e.points)+'</td>':'')+'<td class="lb-number">'+fmt2(lb.metric==='ppg'?e.points:e.ppg)+'</td></tr>';
+    }).join('');
+    return '<div class="lb-meta"><div><b>'+esc(heading)+'</b><small>'+count+' finals · '+rows.length.toLocaleString('en-US')+' players</small></div></div>'+
+      (body?'<div class="tablewrap lb-table"><table><thead><tr><th>Rank</th><th>Player</th><th class="lb-main">'+esc(metric.key==='ppg'?'PPG':metric.title)+'</th><th>Pos</th><th>Conference</th><th>'+(weekly?'Opp':'Team GP')+'</th>'+extra+'</tr></thead><tbody>'+body+'</tbody></table></div>'+
+      '<div class="lb-pager"><button data-lb-step="-1" '+(!lb.page?'disabled':'')+'>← Previous</button><span>'+(start+1)+'–'+Math.min(rows.length,start+50)+' of '+rows.length.toLocaleString('en-US')+'</span><button data-lb-step="1" '+(lb.page+1>=pages?'disabled':'')+'>Next →</button></div>':'<div class="empty">No matching performances. Try a different week, position or statistic.</div>')+
+      '<p class="lb-foot">Only matched player box scores count. PPG uses every team game in the selected period. Search preserves rank. Conference standings include all opponents.</p>';
+  }
+  function renderBoard(){
+    const db=leaderboardData();
+    if(!db.labels.includes(lb.conference))lb.conference='';
+    if(!db.periods.has(lb.period))lb.period='season';
+    const buttons=(k,title,list)=>'<div class="lb-tabs lb-'+(k==='position'?'pos':'conf')+'" role="group" aria-label="'+k+'">'+['',...list].map(v=>'<button type="button" data-lb-key="'+k+'" value="'+esc(v)+'" aria-pressed="'+(lb[k]===v)+'">'+esc(v||title)+'</button>').join('')+'</div>';
+    const select=(k,label,items)=>'<label>'+label+'<select data-lb-select="'+k+'">'+items.map(([v,name])=>'<option value="'+esc(v)+'" '+(v===lb[k]?'selected':'')+'>'+esc(name)+'</option>').join('')+'</select></label>';
+    const view=document.getElementById('view');
+    const focused=document.activeElement?.id==='lb-search',caret=focused?document.activeElement.selectionStart:0;
+    view.innerHTML='<section class="lb-board"><div class="lb-banner"><div><h2>Player leaders</h2><p>Choose a conference and position, then tap any player to open their profile.</p></div><div class="lb-tools">'+
+      select('period','Time period',[['season','Entire season'],...db.weeks.map(w=>[String(w),'Week '+w])])+select('metric','Rank by',lbMetrics.map(m=>[m.key,m.title]))+'<button type="button" class="lb-reset" data-lb-reset>Reset</button></div></div>'+
+      '<div class="lb-picks">'+buttons('conference','All teams',db.labels)+buttons('position','All positions',positionOrder)+'</div>'+
+      '<div class="lb-meta"><input id="lb-search" type="search" aria-label="Search players or schools" placeholder="Search players or schools…" value="'+esc(lb.search)+'"></div><div id="lb-results">'+lbTable()+'</div></section>';
+    const search=document.getElementById('lb-search');
+    search.oninput=()=>{lb.search=search.value;lb.page=0;document.getElementById('lb-results').innerHTML=lbTable()};
+    if(focused){search.focus({preventScroll:true});search.setSelectionRange(caret,caret)}
+    view.querySelectorAll('[data-lb-select]').forEach(s=>s.onchange=()=>{lb[s.dataset.lbSelect]=s.value;lb.page=0;renderBoard()});
+    view.querySelectorAll('[data-lb-key]').forEach(b=>b.onclick=()=>{lb[b.dataset.lbKey]=b.value;lb.page=0;renderBoard()});
+    view.querySelectorAll('[data-lb-reset]').forEach(b=>b.onclick=()=>{Object.assign(lb,lbDefaults);renderBoard()});
+  }
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-lb-step]');
+    if(!b||tab!=='leaders')return;
+    lb.page+=Number(b.dataset.lbStep);
+    const target=document.getElementById('lb-results');
+    target.innerHTML=lbTable();
+    target.scrollIntoView({block:'start'});
+  });
+
   const afaRenderBeforeTeamHub=render;
   render=function(){
+    if(tab==='leaders'){
+      document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+      renderBoard();
+      return;
+    }
     if(tab==='records'){
       document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
       document.getElementById('view').innerHTML=recordBook(null);
