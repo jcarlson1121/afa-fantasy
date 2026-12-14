@@ -209,6 +209,87 @@ header nav button{flex-shrink:0}
 #ae .ae-match strong{font-size:38px}
 @media(max-width:740px){#ae .ae-cards{grid-template-columns:repeat(2,minmax(0,1fr))}#ae .ae-body,#ae .ae-box{padding:10px}#ae .ae-band{padding:15px;gap:14px}#ae .ae-id{width:100%}#ae .ae-top{gap:8px}#ae .ae-top>div{width:100%}#ae label{max-width:100%}#ae .ae-top label{flex:1;min-width:0}#ae .ae-top select{width:100%}#ae .ae-nav{flex-wrap:nowrap;overflow-x:auto}#ae .ae-nav button{flex:none}#ae td,#ae th{padding:10px;font-size:12px}#ae .ae-match{font-size:12px;display:grid;grid-template-columns:1fr auto 1fr;gap:6px}}
 
+.pg-center{font-size:14px;line-height:1.42;color:#f6f9ff;font-variant-numeric:tabular-nums;min-width:0}
+.pg-center .pg-top{display:flex;align-items:center;color:#b1c0df;gap:12px;font-size:12px;font-weight:700;letter-spacing:1px;margin-bottom:14px}
+.pg-center .pg-top b,.pg-center .pg-line b,.pg-center .pg-pair small{color:#73e9c6}
+.pg-center .pg-top button{margin-left:auto;font-size:17px;border-radius:50%;width:36px;height:36px;padding:0;background:#253653;color:white}
+.pg-header,.pg-pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px}
+.pg-header{background:linear-gradient(110deg,color-mix(in srgb,var(--left) 49%,#0f1d34),#111c33 47%,#111c33 53%,color-mix(in srgb,var(--right) 49%,#0f1d34));border:1px solid #465b794d;border-left:4px solid var(--left);border-right:4px solid var(--right);border-radius:16px;padding:24px 18px}
+.pg-side{display:flex;align-items:center;gap:14px;min-width:0;overflow-wrap:anywhere}
+.pg-side:last-child{flex-direction:row-reverse;text-align:right}
+.pg-side img,.pg-side .pg-mark{width:68px;height:68px;object-fit:contain;flex:none}
+.pg-mark{display:grid;place-items:center;background:#0e1a3299;border:1px solid #ffffff42;border-radius:15px;font-size:14px;color:#fff}
+.pg-center .pg-header h2{font-size:clamp(20px,2.4vw,32px);line-height:1.1;letter-spacing:-.6px;margin:5px 0}
+.pg-center small,.pg-center .pg-header span{display:block;color:#d2def1;font-weight:600;font-size:12px}
+.pg-center .pg-note,.pg-result p{color:#aabbd7;font-size:13px;line-height:1.5;margin:10px 0}
+.pg-center .pg-nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;background:#10192e;padding:6px 0 12px;position:sticky;top:0;z-index:3}
+.pg-center .pg-nav button,.pg-center [data-pg-save]{flex:auto;white-space:nowrap;font-size:14px;padding:11px 14px;border-radius:10px;background:#1b2944;color:#cbdbf4;border:1px solid #31425d;font-weight:750}
+.pg-center .pg-nav button[aria-pressed=true],.pg-center [data-pg-save]{background:#74e8c4;color:#0b2031}
+.pg-center .pg-nav button:hover,.pg-center [data-pg-save]:hover{border-color:#fff}
+.pg-center .pg-tags{display:flex;gap:6px;flex-wrap:wrap}
+.pg-center .pg-tags b{font-size:12px;color:#ffdf83;background:#ffda6910;border:1px solid #ffda6944;border-radius:99px;padding:4px 10px;margin-bottom:10px}
+.pg-center .pg-card,.pg-result{border:1px solid #304260;border-radius:14px;padding:17px;background:#15223a;min-width:0}
+.pg-result summary{color:#70e5c2;font-weight:700;cursor:pointer}
+.pg-center .pg-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pg-center h3{font-size:18px;font-weight:800;margin:22px 0 9px}
+.pg-center h4{font-size:15px;margin:0 0 10px;color:#ffdf83}
+.pg-center .pg-pair,.pg-center .pg-line{padding:12px 2px;border-bottom:1px solid #34435d99;font-weight:700;overflow-wrap:anywhere}
+.pg-center .pg-line{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pg-center .pg-line b,.pg-center .pg-pair>div:last-child{text-align:right}
+.pg-center .pg-pair>span{font-size:13px;color:#b9cbe8;text-align:center;max-width:180px}
+.pg-center .pg-proj{background:linear-gradient(130deg,#1a2b49,#121f36)}
+.pg-center .pg-proj>small{font-size:11px;letter-spacing:1.6px;color:#86edd3;text-align:center}
+.pg-center .pg-proj .pg-pair{border:0;padding:3px 0}
+.pg-center .pg-proj strong{font-size:42px;font-weight:850;letter-spacing:-1px}
+.pg-center .pg-gauge{background:color-mix(in srgb,var(--right) 77%,white);height:10px;border-radius:8px;overflow:hidden;margin:9px 0}
+.pg-center .pg-gauge i{display:block;height:100%;background:color-mix(in srgb,var(--left) 77%,white);border-right:3px solid #fff}
+.pg-center .pg-table{overflow:auto;border-radius:12px;margin:8px 0 12px;background:#14213a}
+.pg-center .pg-table table{width:100%;min-width:0}
+.pg-center .pg-table td,.pg-center .pg-table th{white-space:normal;text-align:right;font-size:13px;padding:11px;border-bottom:1px solid #293959}
+.pg-center .pg-table tr>*:first-child{text-align:left}
+.pg-center .pg-table th{background:#21324e;color:#c5d6f1;font-size:11px}
+@media(max-width:660px){
+.modal.gamewide:has(.pg-center){padding:13px 10px;width:100%}
+.pg-center .pg-top{font-size:10px;letter-spacing:.4px;gap:4px}
+.pg-center .pg-header{padding:14px 7px;gap:5px}
+.pg-center .pg-side,.pg-center .pg-side:last-child{flex-direction:column;align-items:center;text-align:center;gap:6px}
+.pg-center .pg-side img,.pg-center .pg-side .pg-mark{width:44px;height:44px;font-size:10px}
+.pg-center .pg-header h2{font-size:18px}
+.pg-center .pg-header span,.pg-center small{font-size:10px}
+.pg-center .pg-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.pg-center .pg-nav button{font-size:12px;padding:9px 2px}
+.pg-center .pg-cols{grid-template-columns:1fr}
+.pg-center .pg-card{padding:12px}
+.pg-center .pg-pair{font-size:13px;gap:6px}
+.pg-center .pg-pair>span{max-width:94px;font-size:11px}
+.pg-center .pg-table td,.pg-center .pg-table th{font-size:11px;padding:8px 4px}
+}
+.pg-center .pg-compare{border:1px solid #324560;border-radius:14px;background:#131f36;overflow:hidden;margin-bottom:14px}
+.pg-center .pg-compare .pg-pair{grid-template-columns:minmax(0,1fr) minmax(130px,26%) minmax(0,1fr);gap:6px;padding:12px 5px}
+.pg-center .pg-compare .pg-pair>div,.pg-center .pg-compare .pg-pair>span{text-align:center;max-width:none;min-width:0}
+.pg-center .pg-compare .pg-pair>div{font-variant-numeric:tabular-nums;font-size:16px}
+.pg-center .pg-compare .pg-pair:first-child{background:linear-gradient(90deg,color-mix(in srgb,var(--left) 30%,#14213a),#14213a 48%,color-mix(in srgb,var(--right) 30%,#14213a))}
+.pg-center .pg-badge{display:inline-grid;place-items:center;vertical-align:middle;min-width:42px;height:40px;color:#fff;font-weight:850}
+.pg-center .pg-badge img{width:42px;height:40px;object-fit:contain;filter:drop-shadow(0 1px 3px #0005)}
+.pg-center .pg-badge img+b{display:none}
+.pg-center .pg-value{display:block;color:white;font-size:24px;font-weight:850;line-height:1.25;margin-top:4px}
+.pg-center .pg-metric{white-space:nowrap;font-variant-numeric:tabular-nums}
+.pg-center .pg-metric sup{font-size:11px;color:#91dfcf;font-weight:600;vertical-align:baseline;margin-left:6px}
+.pg-center .pg-table .pg-metric{font-size:15px;font-weight:450}
+.pg-center .pg-table .pg-edge,.pg-center .pg-table .pg-edge sup{color:white;font-weight:900}
+.pg-center .pg-card h4:has(.pg-badge){display:flex;align-items:center;gap:10px;color:white;font-size:17px}
+.pg-center .pg-fantasy{border:1px solid #ffffff35;border-top:4px solid var(--side);background:linear-gradient(125deg,color-mix(in srgb,var(--side) 50%,#081124),color-mix(in srgb,var(--side) 29%,#0d182c));color:#fff}
+.pg-center .pg-fantasy .pg-line{border-color:#ffffff29}
+.pg-center .pg-fantasy .pg-line b{font-size:18px;color:#fff}
+@media(max-width:660px){
+.pg-center .pg-compare .pg-pair{grid-template-columns:minmax(0,1fr) 28% minmax(0,1fr);padding:10px 3px;gap:3px}
+.pg-center .pg-compare .pg-pair>div{font-size:13px}
+.pg-center .pg-value{font-size:21px}
+.pg-center .pg-table .pg-metric{font-size:13px}
+.pg-center .pg-metric sup{font-size:10px;margin-left:3px}
+.pg-center .pg-compare .pg-pair>span{font-size:11px}
+}
+
 /* Mac score hub readability improvements */
 .gamewide .ld-board .ld-head{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;padding:10px 8px;font-size:14px;font-weight:800}
 .gamewide .ld-board .fantasyversus .playerline{align-items:stretch}
@@ -328,11 +409,11 @@ const safeLogo=t=>t.logo?`<img src="${esc(t.logo)}" onerror="this.style.display=
 const isWinner=(g,s)=>g.played&&g.winnerTid===s.tid;
 function scoresPage(){
  const games=D.scores.filter(g=>Number(g.week)===scoresWeek).filter(g=>scoreFilter==='all'||(scoreFilter==='final'?g.played:!g.played)).filter(g=>!scoreSearch||g.sides.some(s=>(s.name+' '+s.abbr).toLowerCase().includes(scoreSearch.toLowerCase())));
- $('#view').innerHTML=`<h2 class="scorepage-title">AFA Scoreboard</h2><p class="scorepage-subtitle">Browse every matchup by week. Select a final for fantasy points, box scores, and team comparisons.</p><div class="scorebar">${allWeeks.map(w=>`<button class="weekpill ${w===scoresWeek?'active':''}" onclick="scoresWeek=${w};renderScores()">Week ${w}</button>`).join('')}</div><div class="controls"><select onchange="scoreFilter=this.value;renderScores()"><option value="all" ${scoreFilter==='all'?'selected':''}>All games</option><option value="final" ${scoreFilter==='final'?'selected':''}>Finals only</option><option value="scheduled" ${scoreFilter==='scheduled'?'selected':''}>Scheduled only</option></select><input placeholder="Search matchup or school…" id="scoresearch" value="${esc(scoreSearch)}" oninput="scoreSearch=this.value;updateScoreCards()" style="flex:1"></div><div class="muted small" id="scorecount"></div><div class="scoregrid" id="scorecards"></div><p class="capnote">Only games with a winner and a recorded player box score are labeled Final. Unplayed schedule entries are never shown as 0–0 results. Fantasy totals include available matched player records and may be incomplete.</p>`;updateScoreCards();
+ $('#view').innerHTML=`<h2 class="scorepage-title">AFA Scoreboard</h2><p class="scorepage-subtitle">Browse every matchup by week. Open a scheduled game for its matchup center or a final for stats and results.</p><div class="scorebar">${allWeeks.map(w=>`<button class="weekpill ${w===scoresWeek?'active':''}" onclick="scoresWeek=${w};renderScores()">Week ${w}</button>`).join('')}</div><div class="controls"><select onchange="scoreFilter=this.value;renderScores()"><option value="all" ${scoreFilter==='all'?'selected':''}>All games</option><option value="final" ${scoreFilter==='final'?'selected':''}>Finals only</option><option value="scheduled" ${scoreFilter==='scheduled'?'selected':''}>Scheduled only</option></select><input placeholder="Search matchup or school…" id="scoresearch" value="${esc(scoreSearch)}" oninput="scoreSearch=this.value;updateScoreCards()" style="flex:1"></div><div class="muted small" id="scorecount"></div><div class="scoregrid" id="scorecards"></div><p class="capnote">Only games with a winner and a recorded player box score are labeled Final. Unplayed schedule entries are never shown as 0–0 results. Fantasy totals include available matched player records and may be incomplete.</p>`;updateScoreCards();
 }
 function renderScores(){if(tab!=='scores')return;scoresPage()}
 function updateScoreCards(){let g=D.scores.filter(g=>Number(g.week)===scoresWeek).filter(g=>scoreFilter==='all'||(scoreFilter==='final'?g.played:!g.played)).filter(g=>!scoreSearch||g.sides.some(s=>(s.name+' '+s.abbr).toLowerCase().includes(scoreSearch.toLowerCase())));const el=$('#scorecards');if(!el)return;$('#scorecount').textContent=`${g.length} matchup${g.length===1?'':'s'} · ${g.filter(x=>x.played).length} final`;
- el.innerHTML=g.map(x=>`<button class="matchcard" onclick="openScoreHub('${esc(x.id)}')"><div class="matchtop"><span>WEEK ${x.week}${x.conf?' · CONFERENCE':''}</span><span>${x.played?'FINAL':'SCHEDULED'}</span></div>${x.sides.map(t=>`<div class="matchside ${isWinner(x,t)?'win':''}">${safeLogo(t)}<strong>${esc(t.name)}</strong><span class="points">${x.played?(t.score??'—'):'—'}</span></div>`).join('')}${x.played?`<div class="teamfp"><span>Fantasy pts · ${esc(x.sides[0].abbr)} ${fmt2(x.sides[0].fantasyTotal)}</span><span>${esc(x.sides[1].abbr)} ${fmt2(x.sides[1].fantasyTotal)}</span></div>`:'<div class="teamfp">Box score not recorded yet</div>'}</button>`).join('')||'<div class="empty">No games match the selected filters.</div>';
+ el.innerHTML=g.map(x=>`<button class="matchcard" onclick="openScoreHub('${esc(x.id)}')"><div class="matchtop"><span>WEEK ${x.week}${x.conf?' · CONFERENCE':''}</span><span>${x.played?'FINAL':'SCHEDULED'}</span></div>${x.sides.map(t=>`<div class="matchside ${isWinner(x,t)?'win':''}">${safeLogo(t)}<strong>${esc(t.name)}</strong><span class="points">${x.played?(t.score??'—'):'—'}</span></div>`).join('')}${x.played?`<div class="teamfp"><span>Fantasy pts · ${esc(x.sides[0].abbr)} ${fmt2(x.sides[0].fantasyTotal)}</span><span>${esc(x.sides[1].abbr)} ${fmt2(x.sides[1].fantasyTotal)}</span></div>`:'<div class="teamfp">Pregame matchup center →</div>'}</button>`).join('')||'<div class="empty">No games match the selected filters.</div>';
 }
 const posOf=id=>fantasyGroup(P.find(p=>p.id===id)?.group||'OTHER');
 // Position order is defined centrally above and shared with live refresh.
@@ -442,7 +523,7 @@ function leaderDetail(g,currentTeam=null){
     '</div><p class="capnote">Includes earlier weeks and this game only. Recorded box scores only. Tackles include solo and assisted tackles.</p></section>';
 }
 
-function openScoreHub(id,mode='fantasy'){const g=D.scores.find(x=>x.id===id);if(!g)return;openGameId=id;gameMode=mode;const [a,b]=g.sides;$('#modal').className='modal gamewide';$('#modal').innerHTML=`<button class="close" onclick="closeScoreHub()">✕</button><p class="muted small">2025 · WEEK ${g.week} · ${g.conf?'CONFERENCE · ':''}${g.played?'FINAL':'SCHEDULED'}</p><div class="gamehero">${[a,b].map((t,i)=>`<div class="sideblock">${safeLogo(t)}<div class="teamlabel">${esc(t.name)}</div><div class="bigscore">${g.played?(t.score??'—'):'—'}</div></div>${i===0?'<div class="vs">VS</div>':''}`).join('')}</div>${!g.played?'<p class="note">This matchup has not been recorded with a final score and player box score. Fantasy scoring becomes available once the game is entered.</p>':`<div class="gamecontrol"><button class="tabbtn ${mode==='seasonLeaders'?'selected':''}" onclick="openScoreHub('${esc(id)}','seasonLeaders')">Season leaders</button><button class="tabbtn ${mode==='fantasy'?'selected':''}" onclick="openScoreHub('${esc(id)}','fantasy')">Fantasy stats</button><button class="tabbtn ${mode==='team'?'selected':''}" onclick="openScoreHub('${esc(id)}','team')">Team stats</button><button class="tabbtn ${mode==='recap'?'selected':''}" onclick="openScoreHub('${esc(id)}','recap')">Game recap</button></div>${mode==='seasonLeaders'?leaderDetail(g):mode==='team'?teamDetail(g):mode==='recap'?recapDetail(g):fantasyDetail(g)}`}`;$('#overlay').classList.add('show')}
+function openScoreHub(id,mode='fantasy'){const g=D.scores.find(x=>x.id===id);if(!g)return;openGameId=id;gameMode=mode;if(!g.played&&window.afaPregame){window.afaPregame(g);return;}const [a,b]=g.sides;$('#modal').className='modal gamewide';$('#modal').innerHTML=`<button class="close" onclick="closeScoreHub()">✕</button><p class="muted small">2025 · WEEK ${g.week} · ${g.conf?'CONFERENCE · ':''}${g.played?'FINAL':'SCHEDULED'}</p>${window.afaResult?.(g)||''}<div class="gamehero">${[a,b].map((t,i)=>`<div class="sideblock">${safeLogo(t)}<div class="teamlabel">${esc(t.name)}</div><div class="bigscore">${g.played?(t.score??'—'):'—'}</div></div>${i===0?'<div class="vs">VS</div>':''}`).join('')}</div>${!g.played?'<p class="note">This matchup has not been recorded with a final score and player box score. Fantasy scoring becomes available once the game is entered.</p>':`<div class="gamecontrol"><button class="tabbtn ${mode==='seasonLeaders'?'selected':''}" onclick="openScoreHub('${esc(id)}','seasonLeaders')">Season leaders</button><button class="tabbtn ${mode==='fantasy'?'selected':''}" onclick="openScoreHub('${esc(id)}','fantasy')">Fantasy stats</button><button class="tabbtn ${mode==='team'?'selected':''}" onclick="openScoreHub('${esc(id)}','team')">Team stats</button><button class="tabbtn ${mode==='recap'?'selected':''}" onclick="openScoreHub('${esc(id)}','recap')">Game recap</button></div>${mode==='seasonLeaders'?leaderDetail(g):mode==='team'?teamDetail(g):mode==='recap'?recapDetail(g):fantasyDetail(g)}`}`;$('#overlay').classList.add('show')}
 function closeScoreHub(){closeModal();$('#modal').className='modal';openGameId=null}
 const originalRender=render;render=function(){if(tab==='scores'){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));scoresPage()}else originalRender()};
 render();
@@ -516,11 +597,15 @@ function applyLive(raw){
  const players=[...entries.values()].map(e=>{if(e.id){e.pts=Math.round(Object.values(e.parts).reduce((a,b)=>a+b,0)*10000)/10000;matched++;const person=peopleById.get(e.id);if(person){person.games.push({week:Number(g.week),opponent:(teamByID.get(tids[1-i])||{}).abbr||'',score:e.pts,won:String(g.winnerTid)===tid,parts:e.parts,gameId:g.id});person.points+=e.pts;person.gp++;}}else unmatched++;delete e.parts;return e;});
  return {tid,abbr:t.abbr||tid,name:t.name||tid,logo:t.logo||'',score:played?n(i===0?g.team1Score:g.team2Score):null,quarters:g.quarters||{},stats:box.teamStatsByTid?.[tid]||{},players,fantasyTotal:Math.round(players.reduce((s,p)=>s+(p.pts??0),0)*100)/100,fantasyCount:players.filter(p=>p.pts!==null).length};});
  if(played&&g.winnerTid!==null){const winner=teamByID.get(String(g.winnerTid));if(winner)winner.w++;const loser=teamByID.get(tids.find(x=>x!==String(g.winnerTid)));if(loser)loser.l++;}
- scores.push({id:g.id,week:Number(g.week)||0,year:Number(g.year)||Number(root.currentYear)||2025,played,homeTid:String(g.homeTeamTid||''),winnerTid:g.winnerTid!==null?String(g.winnerTid):null,conf:!!g.isConferenceGame,sides,recap:g.aiRecap||''});
+ scores.push({id:g.id,week:Number(g.week)||0,year:Number(g.year)||Number(root.currentYear)||2025,played,homeTid:String(g.homeTeamTid||''),pgResultKnown:!!g.isPlayed||Number(g.team1Score)>0||Number(g.team2Score)>0,winnerTid:g.winnerTid!=null?String(g.winnerTid):null,conf:!!g.isConferenceGame,sides,recap:g.aiRecap||''});
  }
  for(const p of people)p.points=Math.round(p.points*10000)/10000;
  // Data arrays are mutated in place so existing page handlers still reference current data.
  P.splice(0,P.length,...people);T.splice(0,T.length,...teams);D.scores=scores;
+ const seasonInfo=sourceArray(raw.seasons).find(v=>+v.year===+root.currentYear)||{};
+ D.meta.schoolRatings=seasonInfo.teamRatingsByTeam||{};
+ D.meta.polls=seasonInfo.rankByWeekByTeam||{};
+ D.meta.rivals=(Array.isArray(root.rivalries)?root.rivalries:[]).filter(r=>r.active&&!r.dismissed).map(({tid,rivalTid,name,trophyName})=>({tid,rivalTid,name,trophyName}));
  D.meta.conferences=root.customConferences||sourceArray(raw.seasons).find(x=>String(x.year)===String(root.currentYear))?.customConferences||{};
  D.meta.games=scores.filter(g=>g.played).length;D.meta.matched=matched;D.meta.unmatched=unmatched;D.meta.source='Dynasty Tracker direct public API';D.meta.sourceWeek=root.currentWeek;D.meta.currentYear=root.currentYear??2025;D.meta.rules=V2_RULES;D.meta.scoringVersion='V2';
  for(const k of Object.keys(teamPlayedGames))delete teamPlayedGames[k];for(const g of scores)if(g.played)for(const s of g.sides)teamPlayedGames[s.tid]=(teamPlayedGames[s.tid]||0)+1;
@@ -530,6 +615,7 @@ function applyLive(raw){
  updatePercentiles(people);
  updateStats=function(){$('#stats').innerHTML=[['PLAYERS',P.length.toLocaleString()],['TEAMS',T.length],['COMPLETED GAMES',D.meta.games],['PLAYERS WITH BOX SCORES',P.filter(p=>p.games.length).length.toLocaleString()]].map(x=>`<div class="stat"><span class="muted small">${x[0]}</span><strong>${x[1]}</strong></div>`).join('')};
  updateStats();
+ window.pgCapture?.();
  // Preserve the current reading position when live data rebuilds the view.
  const scrollNodes=[...document.querySelectorAll('#view .tablewrap,#view .afa-team-top-list,#view .scorebar,#ae .ae-scroll,#ae .ae-nav')];
  const scrollPositions=scrollNodes.map(el=>({top:el.scrollTop,left:el.scrollLeft}));
@@ -537,6 +623,11 @@ function applyLive(raw){
  const overlay=document.getElementById('overlay');
  const overlayTop=overlay?overlay.scrollTop:0;
  render();
+ allWeeks.splice(0,allWeeks.length,...new Set(scores.map(g=>g.week)));allWeeks.sort((a,b)=>a-b);
+ if(overlay?.classList.contains('show')&&overlay.querySelector('.pg-center')){
+  const next=scores.find(g=>g.id===openGameId);
+  if(!next)closeScoreHub();else if(next.played)openScoreHub(next.id);else window.afaPregame(next,true);
+ }
  if(overlay?.classList.contains('show') && overlay.querySelector('.ld-board') && scores.some(g=>g.id===openGameId && g.played))openScoreHub(openGameId,gameMode);
  const rebuilt=[...document.querySelectorAll('#view .tablewrap,#view .afa-team-top-list,#view .scorebar,#ae .ae-scroll,#ae .ae-nav')];
  rebuilt.forEach((el,i)=>{if(scrollPositions[i]){el.scrollTop=scrollPositions[i].top;el.scrollLeft=scrollPositions[i].left;}});
@@ -1019,7 +1110,7 @@ if (location.protocol === 'file:') {liveState('fallback','Local preview · publi
           return '<button type="button" class="matchcard" data-afa-game="'+esc(g.id)+'">'+
             '<div class="matchtop"><span>WEEK '+g.week+(g.conf?' · CONFERENCE':'')+'</span><span>'+(g.played?'FINAL':'SCHEDULED')+'</span></div>'+
             [a,b].map(s=>'<div class="matchside '+(isWinner(g,s)?'win':'')+'">'+safeLogo(s)+'<strong>'+esc(s.name)+'</strong><span class="points">'+(g.played?(s.score??'—'):'—')+'</span></div>').join('')+
-            (g.played?'<div class="teamfp"><span>Fantasy pts · '+esc(a.abbr)+' '+fmt2(a.fantasyTotal)+'</span><span>'+esc(b.abbr)+' '+fmt2(b.fantasyTotal)+'</span></div>':'<div class="teamfp">Box score not recorded yet</div>')+
+            (g.played?'<div class="teamfp"><span>Fantasy pts · '+esc(a.abbr)+' '+fmt2(a.fantasyTotal)+'</span><span>'+esc(b.abbr)+' '+fmt2(b.fantasyTotal)+'</span></div>':'<div class="teamfp">Pregame matchup center →</div>')+
           '</button>';
         }).join('')+'</div>'+(games.length?'':'<div class="empty">No games scheduled or recorded.</div>')+'</div>';
     }
@@ -1337,9 +1428,37 @@ function createAFAEngine(D,positions){
   }
   const result={teams,league,by,used,meanPts,through};cache.set(through,result);return result
  }
+ // Compare each side with its own opponent-adjusted scoring baseline.
+ // Repeated FCS games inform rates, never volume bonuses.
+ function fcsForecast(g,S,teams){
+  const ratings=teams.map(t=>D.meta.schoolRatings?.[t.id]||{});
+  const base=S.meanPts;
+  function side(i){
+   const t=teams[i],o=teams[1-i],a=ratings[i],b=ratings[1-i];
+   const prior=(x,k)=>valid(x[k])&&x[k]>0?x[k]:valid(x.overall)&&x.overall>0?x.overall:null;
+   const off=prior(a,'offense'),def=prior(b,'defense');
+   const expected=valid(off)&&valid(def)?base+.78*(off-def):null;
+   const weight=x=>Math.min(8,x.fcs?x.gp:x.weight);
+   const wo=valid(t.adjO)?weight(t):0,wd=valid(o.adjD)?weight(o):0;
+   const w=wo+wd;
+   const rate=w?((t.adjO??0)*wo+(o.adjD??0)*wd)/w:null;
+   const share=valid(expected)?w/(w+5):1;
+   const value=valid(expected)?expected*(1-share)+(rate??0)*share:rate;
+   return {expected,rate,share,value:valid(value)?clamp(value,0,85):null}
+  }
+  const l=side(0),r=side(1);if(!valid(l.value)||!valid(r.value))return null;
+  const margin=l.value-r.value,models={Composite:margin};
+  if(valid(l.expected)&&valid(r.expected))models.Ratings=l.expected-r.expected;
+  if(valid(l.rate)&&valid(r.rate))models.Performance=l.rate-r.rate;
+  const prob=Object.fromEntries(Object.entries(models).map(([k,v])=>[k,100/(1+Math.exp(-v/12))]));
+  const inputs=teams.map((t,i)=>({team:t.id,name:t.name,record:t.record,gp:t.gp,schoolRating:ratings[i],offense:t.o,defense:t.d,adjO:t.adjO,adjD:t.adjD,players:t.fcs?[]:t.list.slice(0,8).map(p=>({name:p.name,id:p.id,pos:p.pos,points:p.ppg}))}));
+  return {version:'AFA 1.0',method:'FCS rates 1',id:g.id,year:yr,week:g.week,home:g.homeTid,inputs,points:[l,r].map(x=>Math.round(x.value)),models,prob,trust:(l.share+r.share)/2,finals:S.used.length,meanPts:base}
+ }
  function forecast(g,S=g.week>=weeks.at(-1)?season():season(g.week)){
   if(S.used.some(x=>x.week>g.week||x.id===g.id))return null;
-  const [a,b]=g.sides.map(s=>S.by[s.tid]);if(!a||!b||a.fcs||b.fcs||!valid(a.talent)||!valid(b.talent))return null;
+  const [a,b]=g.sides.map(s=>S.by[s.tid]);if(!a||!b||a===b)return null;
+  if(a.fcs||b.fcs)return fcsForecast(g,S,[a,b]);
+  if(!valid(a.talent)||!valid(b.talent))return null;
   const trust=Math.min(a.weight,b.weight)/(Math.min(a.weight,b.weight)+3);
   const talent=(a.idx.Talent.pct-b.idx.Talent.pct)*.24;
   const scoring=(x,y)=>avg([x.adjO,y.adjD])??S.meanPts;
@@ -1371,8 +1490,64 @@ function aeGet(){
 }
 window.afaAnalytics=aeGet;
 const aeSections=['Team stats','Efficiency','Units','Schedule','Fantasy','Identity','Forecast','History','National','Data audit'];
-const aeKey='afa.forecasts.v1.';
+const aeKey=window.afaOffline?'afa.preview.manual.':'afa.forecasts.v1.';
+// One compact entry per matchup. Manual v1 locks always take priority.
+const pgAutoPrefix=window.afaOffline?'afa.preview.auto.3.':'afa.auto.3.';
+let pgStoreStatus='Waiting for tracker sync',pgMemory=new Map();
+const pgId=z=>z.year+'.'+z.id;
+function pgCapture(){
+ try{
+  const E=aeGet(),stamp=new Date().toISOString(),key=pgAutoPrefix+E.yr;
+  let persistent=true,prior;
+  try{prior=JSON.parse(localStorage.getItem(key)||'null')}catch{persistent=false}
+  const store=new Map((prior||[]).map(z=>[pgId(z),z]));
+  for(const [id,z] of pgMemory)if(z.year===E.yr&&!store.has(id))store.set(id,z);
+  const old=aeManual(),fixed=new Set(old.map(pgId));
+  let n=0,eligible=0,changed=false;
+  for(const g of E.games){
+   if(g.played||g.pgResultKnown||g.winnerTid!=null||g.sides.some(s=>s.score!=null)){
+    const existing=store.get(pgId(g));
+    if(existing&&!existing.closed){existing.closed=stamp;changed=true}
+    continue
+   }
+   eligible++;
+   const id=pgId(g);if(fixed.has(id)){n++;continue}
+   const f=E.forecast(g);if(!f)continue;
+   const prev=store.get(id);
+   if(prev&&(prev.closed||!prev.inputs.every(x=>g.sides.some(s=>s.tid===x.team))||prev.finals>f.finals))continue;
+   const z={version:f.version,method:f.method||'FBS 1',year:f.year,week:g.week,id:g.id,home:g.homeTid,finals:f.finals,
+    inputs:f.inputs.map(x=>({name:x.name,team:x.team,record:x.record,gp:x.gp})),points:f.points,models:f.models,prob:f.prob,trust:f.trust};
+   const {saved,...last}=prev||{};
+   if(!prev||JSON.stringify(last)!==JSON.stringify(z)){
+    store.set(id,{...z,saved:stamp});changed=true
+   }
+   n++;
+  }
+  pgMemory=store;
+  if(persistent&&changed)try{localStorage.setItem(key,JSON.stringify([...store.values()]))}catch{persistent=false}
+  pgStoreStatus=n+' / '+eligible+' scheduled forecasts '+(persistent?'saved in this browser':'in memory only · Export before closing');
+ }catch{pgStoreStatus='Automatic capture unavailable · check browser storage'}
+}
+window.pgCapture=pgCapture;
+function pgPick(g){
+ try{const z=localStorage.getItem(aeKey+pgId(g));if(z)return JSON.parse(z)}catch{}
+ return pgMemory.get(pgId(g))
+}
 function aeSaved(){
+ const rows=new Map();
+ try{for(const k of Object.keys(localStorage).filter(k=>k.startsWith(pgAutoPrefix))){
+  for(const z of JSON.parse(localStorage.getItem(k)))rows.set(pgId(z),z)
+ }}catch{}
+ for(const [k,z] of pgMemory)rows.set(k,z);
+ for(const z of aeManual())rows.set(pgId(z),z);
+ return [...rows.values()]
+}
+function pgStatus(z){
+ const status=z?(z.method?'Latest forecast':'Manual pick')+' · '+z.inputs.map((v,i)=>esc(v.name)+' '+z.points[i]).join(' – ')+'<br>':'';
+ return status+esc(pgStoreStatus)+' · Analytics → History'
+}
+
+function aeManual(){
  try{return Object.keys(localStorage).filter(k=>k.startsWith(aeKey)).map(k=>JSON.parse(localStorage.getItem(k))).filter(f=>f?.version==='AFA 1.0')}catch{return []}
 }
 function aeFile(name,data){
@@ -1433,20 +1608,20 @@ function aeDraw(){
   head('Production vs. talent')+table('Unit|Production rank|Talent rank',t.units.filter(u=>u.prodRank&&u.talentRank).sort((x,y)=>(y.talentRank-y.prodRank)-(x.talentRank-x.prodRank)).map(u=>[u.name,r(u.prodRank),r(u.talentRank)]))
  }else if(a.page==='Forecast'){
   const choices=latest.by[t.id].remaining.filter(g=>E.forecast(g)),g=choices.find(x=>x.id===a.game)||choices[0];
-  out=head('Pregame lab · experimental','Forecasts use available finals through the scheduled week, including already completed games that week. Venue is provisional and carries no weight. Games without two rated rosters are excluded. These probabilities are uncalibrated.');
+  out=head('Pregame lab · experimental','Forecasts use available finals through the scheduled week, including already completed games that week. Venue is provisional and carries no weight. FCS games use team ratings and adjusted scoring rates, with no player roster required. These probabilities are uncalibrated.');
   if(g){
    a.game=g.id;const F=E.forecast(g),[x,y]=F.inputs,A=E.season(g.week>=E.weeks.at(-1)?Infinity:g.week).by[x.team],B=E.season(g.week>=E.weeks.at(-1)?Infinity:g.week).by[y.team];
-   const saved=aeSaved().find(s=>s.id===g.id&&s.year===E.yr);
+   const saved=pgPick(g);
    out+=opts('game','Scheduled game',choices.map(v=>[v.id,'W'+v.week+' · '+v.sides.map(s=>s.abbr).join(' vs ')]))+
    '<div class="ae-match"><div>'+esc(x.name)+'<strong>'+F.points[0]+'</strong>'+p(F.prob.Composite)+'</div><div>PROJECTED<br>WEEK '+g.week+'</div><div>'+esc(y.name)+'<strong>'+F.points[1]+'</strong>'+p(100-F.prob.Composite)+'</div></div>'+bar(F.prob.Composite)+
    note('Projected total '+sumPoints(F)+' · Performance and matchup weight '+p(100*F.trust)+' · Listed home team '+esc(latest.by[g.homeTid]?.name||'Unknown'))+
    table('Model|'+esc(A.abbr)+' margin|'+esc(A.abbr)+' win|'+esc(B.abbr)+' win',Object.entries(F.models).map(([k,v])=>[k,f(v),p(F.prob[k]),p(100-F.prob[k])]))+
-   note('Talent uses the OVR percentile gap. With more games, the blend shifts toward adjusted scoring (70%) and opposing statistical strengths (30%). All weights are initial estimates.')+
-   (saved?note('Locked '+esc(saved.saved)+' · Original projection '+saved.inputs.map((q,i)=>esc(q.name)+' '+saved.points[i]).join(' / ')):pill('Save pregame snapshot','save'))+
-   note('Saved in this browser only. Export your archive before moving devices or replacing a downloaded preview. A saved pick stays fixed as the current forecast updates.')+
+   note(F.method?'FCS projection · Team offense and opponent defense ratings are blended with adjusted points per game. Individual forecasts show FBS averages only.':'Talent uses the OVR percentile gap. With more games, the blend shifts toward adjusted scoring (70%) and opposing statistical strengths (30%). All weights are initial estimates.')+
+   note(pgStatus(saved))+
+   note('Automatic picks update on tracker sync until the final arrives. Existing manual picks stay locked.')+
    [[A,B],[B,A]].map(([o,d])=>head(esc(o.abbr)+' offense vs. '+esc(d.abbr)+' defense')+table('Category|Offense|Rank|Allowed|Rank|Edge',['rush','pass','ypp','third','lost','sacks'].map(k=>{let u=o.o[k],v=d.d[k],gap=u.pct-v.pct;return [E.labels[k],f(u.v,2),r(u.rank),f(v.v,2),r(v.rank),!V(gap)?'—':Math.abs(gap)<10?'Even':esc(gap>0?o.abbr:d.abbr)]}))).join('')+
-   head('Projected fantasy points','Top eight by team-game average per school. Opponent positional adjustments grow with coverage and cap at ±20%.')+F.inputs.map(z=>table(esc(z.name)+'|Pos|Projected',z.players.map(q=>[player(q),esc(q.pos),f(q.points,2)]))).join('')
-  }else out+=note('No scheduled game with two rated rosters is available for this team.')
+   head(F.method?'FBS fantasy baselines':'Projected fantasy points',F.method?'Team-game averages only. FCS player totals are excluded.':'Top eight by team-game average per school. Opponent positional adjustments grow with coverage and cap at ±20%.')+F.inputs.filter(z=>z.players.length).map(z=>table(esc(z.name)+'|Pos|Projected',z.players.map(q=>[player(q),esc(q.pos),f(q.points,2)]))).join('')
+  }else out+=note('No upcoming games have sufficient data for a forecast.')
   out+=note(esc(a.msg))
  }else if(a.page==='History'){
   const saved=aeSaved(),logs=saved.map(z=>[z,E.evaluate(z,E.games.find(g=>g.id===z.id&&+g.year===z.year))]),graded=logs.map(z=>z[1]).filter(Boolean);
@@ -1454,18 +1629,18 @@ function aeDraw(){
   table('Through|Record|Power|National|Offense|Defense|Margin',E.weeks.filter(w=>w<=S.through).map(w=>{const u=E.season(w).by[t.id];return ['W'+w,u.record,f(u.power),r(u.idx.Power.rank),r(u.idx.Offense.rank),r(u.idx.Defense.rank),f(u.margin)]}))+
   cards([box('Home',t.home,'Completed'),box('Away',t.away,'Completed'),box('Recent margin',f(t.form),'Last three'),box('Conference',t.cr,'Recorded games')])+
   head('Game history','Current streak '+(t.streak?(t.streak>0?'W':'L')+Math.abs(t.streak):'—')+' · FBS-only scoring margin '+f(t.fbsMargin))+table('Week|Opponent|Site|Final|Offense|Allowed|Turnovers',t.lines.map(l=>[l.w,esc(S.by[l.opp].name),l.site,score(l),f(l.a.yd,0),f(l.b.yd,0),f(l.a.lost,0)]))+
-  head('Forecast archive · all programs','Only saved predictions count. Results use the latest matching final. Lower Brier scores indicate better probability estimates.')+
+  head('Forecast archive · all programs',''+esc(pgStoreStatus)+'. The last pre-final forecast is graded. Each sync replaces the previous automatic forecast until a result arrives. Older manual locks take priority.')+
   cards([box('Graded',graded.length,saved.length+' saved'),box('Winner accuracy',p(100*(E.avg(graded.map(x=>x.hit===null?null:+x.hit))??NaN)),'Composite'),box('Score error',f(E.avg(graded.map(x=>x.mae))),'Points per side'),box('Brier',f(E.avg(graded.map(x=>x.brier)),3),'Probability error')])+
-  table('Week|Matchup|Locked|Final|Margin error|Saved',logs.map(([z,v])=>[z.week,z.inputs.map(q=>esc(q.name)).join(' / '),z.points.join('–'),v?v.actual.join('–'):'Pending',f(v?.err),esc(z.saved)]))+
+  table('Week|Matchup|Forecast|Final|Margin error|Saved',logs.map(([z,v])=>[z.week,z.inputs.map(q=>esc(q.name)).join(' / '),z.points.join('–'),v?v.actual.join('–'):'Pending',f(v?.err),esc(z.saved)]))+
   pill('Export weekly history','weekly')+' '+pill('Export forecast archive','archive')+' <label>Restore archive<input type="file" data-ae-restore accept=".json"></label>'+note(esc(a.msg))+
   head('Model accuracy · saved picks','Exact ties are left out of winner accuracy. Every saved probability counts toward Brier error.')+
-  table('Model|Picks|Correct|Brier',Object.keys(graded.length?logs.find(z=>z[1])[0].models:{}).filter(k=>['Performance','Talent','Matchup','Composite'].includes(k)).map(k=>{
+  table('Model|Picks|Correct|Brier',['Talent','Performance','Matchup','Ratings','Composite'].filter(k=>logs.some(([z,v])=>v&&V(z.models?.[k]))).map(k=>{
    const pairs=logs.filter(([z,v])=>v&&V(z.models?.[k])&&V(z.prob?.[k])),picks=pairs.filter(([z])=>z.models[k]!==0);
    return [k,picks.length,p(100*(E.avg(picks.map(([z,v])=>+(Math.sign(z.models[k])===Math.sign(v.actual[0]-v.actual[1]))))??NaN)),f(E.avg(pairs.map(([z,v])=>(z.prob[k]/100-+(v.actual[0]>v.actual[1]))**2)),3)]
   }))+
-  head('Historical model check','Simulation using earlier weeks only, current roster talent and corrected box scores. This is a diagnostic, excluded from the saved record.')+
+  head('Historical FBS model check','Simulation using earlier weeks only, current roster talent and corrected box scores. This is a diagnostic, excluded from the saved record.')+
   table('Week|Games|Winner accuracy|Score error|Brier',E.weeks.filter(w=>w<=S.through).map(w=>{
-   const prior=E.season(w-1),samples=S.used.filter(g=>g.week===w).map(g=>{const z=E.forecast(g,prior);return z&&E.evaluate(z,g)}).filter(Boolean);
+   const prior=E.season(w-1),samples=S.used.filter(g=>g.week===w&&!g.sides.some(s=>S.by[s.tid]?.fcs)).map(g=>{const z=E.forecast(g,prior);return z&&E.evaluate(z,g)}).filter(Boolean);
    return [w,samples.length,p(100*(E.avg(samples.map(x=>x.hit===null?null:+x.hit))??NaN)),f(E.avg(samples.map(x=>x.mae))),f(E.avg(samples.map(x=>x.brier)),3)]
   }))
  }else if(a.page==='National'){
@@ -1497,7 +1672,7 @@ document.addEventListener('click',e=>{
   const weeks=E.weeks.map(week=>({week,schools:E.season(week).league.map(t=>({id:t.id,name:t.name,record:t.record,idx:t.idx,tags:t.tags,stories:t.facts}))}));
   aeFile('AFA-weekly-'+E.yr,{year:E.yr,generated:new Date().toISOString(),type:'reconstructed',weeks});return
  }
- else if(op==='archive'){aeFile('AFA-forecast-archive',aeSaved());return}
+ else if(op==='archive'){aeFile('AFA-forecast-archive',aeSaved().map(f=>{const game=E.games.find(g=>g.id===f.id&&g.year===f.year);return {...f,result:E.evaluate(f,game)}}));return}
  else if(op==='export'){
   const s=E.season(a.period==='now'?Infinity:+a.period);
   aeFile('AFA-analytics-'+E.yr,{year:E.yr,through:a.period,finals:s.used.length,metrics:E.labels,teams:s.league.map(({remaining,lines,players,...t})=>({...t,schedule:remaining.map(g=>g.id),games:lines.map(({scores,...l})=>l),units:t.units.map(u=>({...u,picks:u.picks.map(p=>p.id)}))}))});return
@@ -1529,7 +1704,7 @@ document.addEventListener('change',async e=>{
    if(!Array.isArray(rows))throw Error();
    for(const z of rows){
     if(z.version!=='AFA 1.0'||!Number.isInteger(z.year)||!Number.isInteger(z.week)||typeof z.id!=='string'||!Array.isArray(z.inputs)||z.inputs.length!==2||!z.inputs.every(i=>typeof i?.name==='string'&&typeof i.team==='string')||!Array.isArray(z.points)||z.points.length!==2||![...z.points,z.models?.Composite,z.prob?.Composite].every(Number.isFinite)||!Number.isFinite(Date.parse(z.saved)))throw Error();
-    const key=aeKey+z.year+'.'+z.id;if(!localStorage.getItem(key)){localStorage.setItem(key,JSON.stringify(z));n++}
+    const key=aeKey+z.year+'.'+z.id;if(!localStorage.getItem(key)&&!pgMemory.has(pgId(z))){localStorage.setItem(key,JSON.stringify(z));n++}
    }aeState.msg=n+' forecasts restored. Existing picks preserved.'
   }catch{aeState.msg='Stopped after '+n+' imports. Check archive format and storage.'}aeDraw()
  }
@@ -1833,6 +2008,135 @@ document.addEventListener('change',async e=>{
     modal.querySelectorAll('[data-tr-person]').forEach(b=>b.onclick=()=>openPlayer(b.dataset.trPerson,'Trophies'));
     modal.querySelectorAll('[data-tr-game]').forEach(b=>b.onclick=()=>openScoreHub(b.dataset.trGame));
   };
+ // Matchup center shares the analytics engine, result IDs and prediction archive.
+ let pgState={id:null,section:'Overview',message:''};
+ const pgSections=['Overview','Team stats','Matchups','Fantasy','History','GameDay'];
+ function pgLocked(g){const z=pgPick(g);return z&&g.sides.every(s=>z.inputs.some(v=>v.team===s.tid))?z:null}
+ window.afaResult=function(g){
+  if(!g.played)return '';
+  const z=pgLocked(g);if(!z)return '';
+  const grade=aeGet().evaluate(z,g);if(!grade)return '';
+  return '<details class="pg-result"><summary>Pregame pick · '+z.inputs.map((v,i)=>esc(v.name)+' '+z.points[i]).join(' – ')+'</summary><p>Locked '+esc(z.saved)+' · '+(z.models.Composite===0?'Even pick':grade.hit?'Winner correct':'Upset')+' · Mean score error '+grade.mae.toFixed(1)+'</p>'+z.inputs.map(v=>'<p>'+esc(v.name)+' · '+Math.round(z.prob.Composite*(v===z.inputs[0]?1:-1)+(v===z.inputs[0]?0:100))+'% pregame · '+esc(v.record)+' entering this game</p>').join('')+'</details>'
+ }
+ window.afaPregame=function(g,keep=false){
+  if(!keep||pgState.id!==g.id)pgState={id:g.id,section:'Overview',message:''};
+  const E=aeGet(),S=E.season(g.week>=E.weeks.at(-1)?Infinity:g.week),T2=g.sides.map(s=>S.by[s.tid]),[A,B]=T2;
+  const modal=document.getElementById('modal'),overlay=document.getElementById('overlay');
+  if(!A||!B){modal.innerHTML='<button class="close" onclick="closeScoreHub()">✕</button><p>Waiting for both teams to sync.</p>';overlay.classList.add('show');return}
+  const F=E.forecast(g,S),locked=pgLocked(g),fcs=A.fcs||B.fcs;
+  const fmt=(n,d=1)=>Number.isFinite(n)?n.toFixed(d):'—',rank=n=>n?'#'+n:'—',name=t=>esc(t.abbr),color=t=>/^#[a-f0-9]{6}$/i.test(t.color)?t.color:'#374971';
+  const polls=D.meta.polls||{},pollWeeks=Object.values(polls).flatMap(o=>Object.keys(o).map(Number)).filter(w=>w<=g.week),pollWeek=Math.max(...pollWeeks),poll=t=>+polls[t.id]?.[pollWeek]||null;
+  const rival=D.meta.rivals?.find(r=>[r.tid,r.rivalTid].every(id=>T2.some(t=>String(id)===t.id)));
+  const school=t=>D.meta.schoolRatings?.[t.id]||{};
+
+  const note=x=>'<p class="pg-note">'+x+'</p>',h=x=>'<h3>'+x+'</h3>',cols=fn=>'<div class="pg-cols">'+T2.map((t,i)=>'<div class="pg-card"><h4>'+name(t)+'</h4>'+fn(t,i)+'</div>').join('')+'</div>';
+  const row=(l,k,r)=>'<div class="pg-pair"><div>'+l+'</div><span>'+k+'</span><div>'+r+'</div></div>';
+  const list=(head,rows)=>'<div class="pg-table"><table><thead><tr>'+head.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.map(values=>'<tr>'+values.map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+  const line=(k,v)=>'<div class="pg-line"><span>'+k+'</span><b>'+v+'</b></div>';
+  const gauge=v=>'<div class="pg-gauge"><i style="width:'+v.toFixed(2)+'%"></i></div>';
+  const metric=(t,side,k,bold=false)=>{const m=t[side][k];return '<span class="pg-metric'+(bold?' pg-edge':'')+'">'+fmt(m.v,['ypp','ypc','ypa'].includes(k)?2:1)+(m.rank?'<sup>'+rank(m.rank)+'</sup>':'')+'</span>'};
+  const logo=t=>'<span class="pg-badge">'+(t.logo?'<img src="'+esc(t.logo)+'" referrerpolicy="no-referrer" alt="'+esc(t.name)+'" onerror="this.remove()">':'')+'<b>'+name(t)+'</b></span>';
+  const compare=(title,body)=>h(title)+'<div class="pg-compare">'+row(logo(A),'',logo(B))+body+'</div>';
+  const teamCards=(fn,style='')=>'<div class="pg-cols">'+T2.map((t,i)=>'<div class="pg-card '+style+'" style="--side:'+color(t)+'"><h4>'+logo(t)+esc(t.name)+'</h4>'+fn(t,i)+'</div>').join('')+'</div>';
+  const pair=(k,fn)=>row(fn(A),k,fn(B));
+  const results=(t,lines)=>lines.map(l=>line('W'+l.w+' · '+esc(S.by[l.opp].name),(l.win?'W':'L')+' '+l.a.pts+'–'+l.b.pts)).join('')||note('No recorded meetings.');
+  const leaderFields=[['Passing','passing','yards'],['Rushing','rushing','yards'],['Receiving','receiving','yards'],['Blocking','blocking','pancakes'],['Sacks','defense','sack'],['Tackles','defense','tackles'],['Deflections','defense','deflections'],['Interceptions','defense','iNT']];
+  function top(t,c,k){
+   if(t.fcs)return '—';
+   const m=new Map();
+   for(const game of S.used)for(const p of game.sides.find(s=>s.tid===t.id)?.players||[]){
+    const v=p.leaders?.[c]?.[k];if(!p.id||!Number.isFinite(v))continue;
+    m.set(p.id,(m.get(p.id)||0)+v)
+   }
+   const q=t.list.filter(p=>m.has(p.id)).sort((u,v)=>m.get(v.id)-m.get(u.id))[0];
+   return q?esc(q.name)+'<strong class="pg-value">'+Number(m.get(q.id).toFixed(2))+'</strong>':'—'
+  }
+  const battles=(o,d)=>['rush','pass','ypp','third','lost','sacks'].map(k=>{
+   const x=o.o[k],y=d.d[k],diff=x.pct-y.pct;
+   return {o,d,k,diff,edge:!Number.isFinite(diff)?'—':Math.abs(diff)<10?'Even':name(diff>0?o:d)}
+  });
+  const keyEdges=[...battles(A,B),...battles(B,A)].filter(v=>Math.abs(v.diff)>=10).sort((x,y)=>Math.abs(y.diff)-Math.abs(x.diff)).slice(0,3);
+  const keyText=()=>keyEdges.map(v=>line(name(v.o)+' offense · '+E.labels[v.k],v.edge+' edge')).join('');
+  const streak=t=>t.streak?(t.streak>0?'W':'L')+Math.abs(t.streak):'—';
+  const matchupTags=[rival?'Rivalry':null,g.conf?'Conference':null,A.fcs||B.fcs?'FCS matchup':null,T2.every(t=>poll(t)&&poll(t)<=25)?'Ranked showdown':null,F&&Math.abs(F.models.Composite)<4?'Toss-up':null,F&&F.points[0]+F.points[1]>=65?'Shootout watch':null].filter(Boolean);
+  const banner=T2.map((t,i)=>'<div class="pg-side">'+(safeLogo(t)||'<b class="pg-mark">'+name(t)+'</b>')+'<div><small>'+(g.homeTid===t.id?'Listed home':g.sides.some(s=>s.tid===g.homeTid)?'Listed away':'Site TBD')+' · '+esc(t.conf||'FCS')+'</small><h2>'+(poll(t)&&poll(t)<=25?'#'+poll(t)+' ':'')+esc(t.name)+'</h2><span>'+t.record+' · '+(t.fcs?t.gp+' games':t.cr+' conf')+' · '+streak(t)+'</span></div></div>');
+  const header='<div class="pg-top"><b>AFA &nbsp; / &nbsp; PREGAME</b> &nbsp; '+g.year+' · WEEK '+g.week+'<button aria-label="Close matchup" onclick="closeScoreHub()">✕</button></div><div class="pg-header">'+banner[0]+'<b>VS</b>'+banner[1]+'</div>'+note('Venue provisional · No home bonus'+(Number.isFinite(pollWeek)?' · W'+pollWeek+' poll':'')+' · '+S.used.length+' finals available')+
+  '<div class="pg-nav">'+pgSections.map(s=>'<button data-pg-tab="'+s+'" aria-pressed="'+(s===pgState.section)+'">'+s+'</button>').join('')+'</div>';
+  const modelNote=fcs?'Team ratings + adjusted scoring per game. Repeated FCS games add no volume bonus. No FCS player points.':'Roster talent + adjusted scoring + positional matchups. Early results carry less weight.';
+  const proj=(t,i)=>F?.inputs[i].players||[];
+  let out='';
+  switch(pgState.section){
+   case 'Overview':
+    out='<div class="pg-tags">'+matchupTags.map(x=>'<b>'+x+'</b>').join('')+'</div>';
+    if(F){
+     const chance=F.prob.Composite,spread=Math.abs(F.models.Composite);
+     out+='<div class="pg-card pg-proj"><small>EXPERIMENTAL FORECAST'+(fcs?' · TEAM DATA':'')+'</small>'+
+     row('<strong>'+F.points[0]+'</strong>','Projected score','<strong>'+F.points[1]+'</strong>')+
+     row(name(A)+' '+Math.round(chance)+'%','Win probability',(100-Math.round(chance))+'% '+name(B))+gauge(chance)+
+     line('Projected total '+(F.points[0]+F.points[1]),spread<.5?'Even':name(chance>50?A:B)+' by '+fmt(spread))+
+     note(modelNote+' Confidence · '+(Math.min(A.gp,B.gp)<4?'Low':'Developing')+'.')+
+     note(pgStatus(locked))+'</div>';
+    }else out+=note('Forecast pending sufficient team data.');
+    out+=compare('Tale of the tape',pair('Team OVR',t=>school(t).overall??'—')+
+     row(fmt(A.o.pts.v),'OFF / DEF PPG',fmt(B.d.pts.v))+row(fmt(A.d.pts.v),'DEF / OFF PPG',fmt(B.o.pts.v))+
+     row(fmt(A.o.yd.v),'OFF / DEF YPG',fmt(B.d.yd.v))+row(fmt(A.d.yd.v),'DEF / OFF YPG',fmt(B.o.yd.v)))+
+    h('Players to watch')+cols(t=>{
+     if(t.fcs)return note('Team scouting only. No individual statistics needed.')+line('Offense',school(t).offense??'—')+line('Defense',school(t).defense??'—');
+     const offense=t.list.filter(q=>['QB','HB','WR','TE'].includes(q.pos)),def=t.list.filter(q=>['DT','EDGE','OLB','MLB','CB','FS','SS'].includes(q.pos));
+     const remaining=t.list.filter(q=>q!==offense[0]&&q!==def[0]),opp=t===A?B:A;
+     const x=remaining.find(q=>opp.fpa[q.pos]?.pct<35),wild=remaining.filter(q=>q!==x&&q.spread>0).sort((a,b)=>b.spread-a.spread)[0];
+     return [['Offense',offense[0]],['Defense',def[0]],['X-factor',x],['Wild card',wild]].filter(([,q])=>q).map(([k,q])=>line(k,esc(q.name)+' · '+esc(q.pos)+'<small>'+fmt(q.ppg,2)+' PPG</small>')).join('')||note('No matched lines yet.')
+    });
+    if(keyEdges.length)out+=h('Biggest statistical edges')+keyText();
+    break;
+   case 'Team stats':
+    out=compare('Season leaders',leaderFields.map(([title,c,k])=>pair(title,t=>top(t,c,k))).join(''))+
+    note('Small numbers after a stat show national rank. FCS teams have no national ranks or player totals.')+
+    ['o','d'].map(side=>compare(side==='o'?'Offense & special teams':'Opponent production',Object.keys(E.labels).map(k=>pair(E.labels[k],t=>metric(t,side,k))).join(''))).join('');break;
+   case 'Matchups':
+    out=T2.map((o,i)=>{const d=T2[1-i];return h(name(o)+' offense vs. '+name(d)+' defense')+list(['Category',name(o),name(d)+' allowed','Edge'],battles(o,d).map(v=>[E.labels[v.k],metric(o,'o',v.k,v.diff>=10),metric(d,'d',v.k,v.diff<=-10),v.edge]))}).join('')+
+    note('Edges require a gap of 10 national percentile points. Unranked comparisons stay open. Turnovers and sacks favor the offense that gives up fewer.')+
+    compare('Unit talent',pair('Offense OVR',t=>school(t).offense??'—')+pair('Defense OVR',t=>school(t).defense??'—')+A.units.map((u,i)=>pair(u.name,t=>fmt(t.units[i].talent))).join(''));
+    if(!fcs)out+=h('Potential individual battles')+note('Top OVR in each role. Actual assignments are unknown.')+T2.map((o,i)=>{const d=T2[1-i];const pick=(t,k)=>{const q=t.units.flatMap(u=>u.picks).find(p=>p.group===k);return q?esc(q.name)+'<small>'+esc(q.pos)+' · '+esc(q.ovr)+'</small>':'—'};return row(name(o),'vs.',name(d))+[['WR','CB'],['OT','EDGE'],['HB','MLB'],['OG','DT']].map(([l,r])=>row(pick(o,l),l+' / '+r,pick(d,r))).join('')}).join('');
+    break;
+   case 'Fantasy':
+    out=h('Top three by team-game average')+teamCards(t=>t.fcs?note('FCS players are excluded.'):t.list.slice(0,3).map(q=>line(esc(q.name)+' · '+esc(q.pos),fmt(q.ppg,2))).join('')||note('No player lines.'),'pg-fantasy')+h(fcs?'FBS scoring baselines':'Fantasy projections')+note(fcs?'FBS player averages only. The FCS side still tracks points surrendered to FBS positions.':'Up to eight per team. Adjustments depend on opponent coverage and cap at 20%.')+
+    T2.map((t,i)=>proj(t,i).length?list([name(t),'Pos','PPG',fcs?'Baseline':'Projection'],proj(t,i).map(q=>[esc(q.name),esc(q.pos),fmt(t.players[q.id]?.ppg,2),fmt(q.points,2)])):'').join('')+
+    h('Fantasy points allowed')+note('Per covered game by opposing group. A missing stat line is unknown.')+row(name(A),'Position',name(B))+positionOrder.map(k=>pair(k,t=>fmt(t.fpa[k].v,2)+'<small>'+t.fpa[k].n+' GP</small>')).join('');break;
+   case 'History':
+    out=h(esc(rival?.name||'Head to head'))+(rival?.trophyName?note(esc(rival.trophyName)):'')+note('Current season · '+name(A)+' perspective')+results(A,A.lines.filter(l=>l.opp===B.id))+h('Recent form')+teamCards(t=>results(t,t.lines.slice(-5).reverse()))+
+    h('Résumé')+pair('Home',t=>t.home)+pair('Away',t=>t.away)+pair('vs. FBS',t=>t.fbs)+pair('Schedule strength',t=>fmt(t.sos))+pair('Strength of victory',t=>fmt(t.sov))+pair('Last 3 margin',t=>fmt(t.form));
+    const common=[...new Set(A.lines.map(l=>l.opp).filter(id=>B.lines.some(l=>l.opp===id)))];
+    out+=h('Common opponents')+(common.length?common.map(id=>pair(name(S.by[id]),t=>fmt(E.avg(t.lines.filter(l=>l.opp===id).map(l=>l.margin))))).join('')+note('Average scoring margin in shared matchups.'):note('No common opponents yet.'));break;
+   case 'GameDay':
+    const tight=F?Math.max(0,1-Math.abs(F.models.Composite)/24):0;
+    const focus=Math.min(100,10+T2.filter(t=>poll(t)&&poll(t)<=25).length*22+(rival?20:0)+(g.conf?10:0)+Math.round(16*tight));
+    const fun=F?Math.min(100,Math.round(55*tight+Math.min(35,(F.points[0]+F.points[1])/2)+(rival?10:0))):'—';
+    out=h('National watch')+line('Importance / 100',focus)+line('Entertainment / 100',fun)+note('Experimental watch scores. Importance favors ranked teams, rivalry stakes and conference games. Entertainment favors close, high-scoring matchups.')+h('What to watch')+note('Based on results available through this matchup week. Early trends can change quickly.')+
+    cols(t=>'<div class="pg-tags">'+t.tags.map(v=>'<b>'+esc(v.title)+'</b>').join('')+'</div>'+line('Games',t.gp)+line('Scoring margin',fmt(t.margin))+line('Plays / game',fmt(t.o.plays.v))+line('Run share',Number.isFinite(t.o.run.v)?fmt(t.o.run.v)+'%':'—')+t.facts.slice(-3).map(v=>note(esc(v))).join(''))+
+    h('Milestone watch')+cols(t=>{
+      if(t.fcs)return note('Team results only.');
+      const targets=[['passing',3000,350],['rushing',1000,160],['receiving',1000,160],['defense',10,2]];
+      const watch=[];
+      for(const [c,target,windowSize] of targets){
+       const total=new Map();
+       for(const gg of S.used)for(const q of gg.sides.find(s=>s.tid===t.id)?.players||[]){
+        const v=q.leaders?.[c]?.[c==='defense'?'sack':'yards'];if(q.id&&Number.isFinite(v))total.set(q.id,(total.get(q.id)||0)+v)
+       }
+       for(const [id,v] of total)if(v<target&&v>=target-windowSize)watch.push(note(esc(t.players[id]?.name||'Player')+' needs '+(target-v)+' more for '+target+' '+(c==='defense'?'sacks':c+' yards')+'.'))
+      }return watch.join('')||note('No nearby thresholds yet.')
+    })+h('Game script')+note(F?(Math.abs(F.models.Composite)<7?'Projected within a touchdown. ':'Projected gap of '+fmt(Math.abs(F.models.Composite))+' points. ')+modelNote:'Waiting for more results.');break
+  }
+  const prior=keep?overlay.scrollTop:0,scroll=keep?modal.querySelector('.pg-nav')?.scrollLeft:0;
+  modal.className='modal gamewide';modal.innerHTML='<div class="pg-center" style="--left:'+color(A)+';--right:'+color(B)+'">'+header+out+'</div>';overlay.classList.add('show');overlay.scrollTop=prior;
+  const nav=modal.querySelector('.pg-nav');if(nav)nav.scrollLeft=scroll||0;
+ };
+ document.addEventListener('click',e=>{
+  const button=e.target.closest('[data-pg-tab]');if(!button)return;
+  const g=D.scores.find(x=>x.id===pgState.id);if(!g||g.played)return;
+  pgState.section=button.dataset.pgTab;window.afaPregame(g,true)
+ });
+
   const afaTeamHubCSS=document.createElement('style');
   afaTeamHubCSS.textContent=[
     '.afa-team-hub{display:flex;flex-direction:column;gap:16px;}',
