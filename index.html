@@ -174,6 +174,41 @@ header nav button{flex-shrink:0}
 }
 #lb-results{scroll-margin-top:130px}
 
+#ae{--ink:#edf3ff;--aqua:#6ae5be;color:var(--ink);font-size:14px;margin-top:20px}
+#ae .ae-top,#ae .ae-band,#ae .ae-id,#ae .ae-match,#ae .ae-nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+#ae .ae-top>div,#ae .ae-id{margin-right:auto}
+#ae h2{margin:4px 0;font-size:clamp(23px,3vw,34px);letter-spacing:-1px}
+#ae h3{font-size:20px;letter-spacing:-.4px;margin:22px 0 8px}
+#ae small,#ae label{display:block;color:#afc3de;font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:1px}
+#ae select,#ae input{display:block;margin-top:6px;max-width:100%;padding:10px;border:1px solid #354967;border-radius:9px;background:#14203a;color:white;font-size:14px}
+#ae .ae-band{background:linear-gradient(108deg,color-mix(in srgb,var(--school) 43%,#102039),#101c34 65%);border:1px solid #344865;border-left:5px solid var(--school);border-radius:16px;padding:24px;margin:18px 0;gap:30px}
+#ae .ae-id img{width:62px;height:62px;object-fit:contain}
+#ae strong{display:block;font-size:22px;letter-spacing:-.6px;margin:5px 0;font-variant-numeric:tabular-nums}
+#ae em{font-size:16px;color:#ffdd77;font-style:normal}
+#ae button{font-size:13px;font-weight:700;border-radius:8px;padding:10px 13px;color:#c7d6ee;background:#1a2843;border:1px solid #324567}
+#ae .ae-nav{gap:6px;margin-bottom:18px}
+#ae button[aria-pressed=true],#ae button:hover{background:#6ae5be;color:#071f23}
+#ae .ae-body{padding:18px;border:1px solid #273951;background:#101a30;border-radius:16px}
+#ae .ae-body>:first-child{margin-top:0}
+#ae .ae-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:15px 0}
+#ae .ae-box,#ae .ae-fact{background:#192841;border:1px solid #2a405c;border-radius:12px;padding:16px;overflow-wrap:anywhere}
+#ae .ae-box span,#ae .ae-note{font-size:13px;line-height:1.55;color:#acbed6}
+#ae .ae-scroll{overflow:auto;margin:14px 0 20px;border:1px solid #2a3d59;border-radius:10px;max-height:68vh}
+#ae table{width:100%;min-width:0;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
+#ae td,#ae th{text-align:right;white-space:nowrap;padding:12px 14px;border-bottom:1px solid #273954}
+#ae th{position:sticky;top:0;background:#1f2e49;color:#bbcae2;font-size:11px;z-index:2}
+#ae tr>*:first-child{position:sticky;left:0;text-align:left;background:#15233b;font-weight:650;z-index:1}
+#ae tr>th:first-child{z-index:3}
+#ae td:nth-child(2){color:#78e5c6;font-weight:700}
+#ae .ae-text{background:none;color:var(--aqua);border:none;padding:0;text-align:left}
+#ae .ae-text:hover{text-decoration:underline}
+#ae summary{cursor:pointer;padding:13px;border-bottom:1px solid #263b58}
+#ae .ae-meter{height:6px;border-radius:6px;background:#324666;overflow:hidden;min-width:70px}
+#ae .ae-meter i{display:block;height:100%;background:var(--aqua)}
+#ae .ae-match{justify-content:space-around;text-align:center;padding:20px 0;font-weight:800}
+#ae .ae-match strong{font-size:38px}
+@media(max-width:740px){#ae .ae-cards{grid-template-columns:repeat(2,minmax(0,1fr))}#ae .ae-body,#ae .ae-box{padding:10px}#ae .ae-band{padding:15px;gap:14px}#ae .ae-id{width:100%}#ae .ae-top{gap:8px}#ae .ae-top>div{width:100%}#ae label{max-width:100%}#ae .ae-top label{flex:1;min-width:0}#ae .ae-top select{width:100%}#ae .ae-nav{flex-wrap:nowrap;overflow-x:auto}#ae .ae-nav button{flex:none}#ae td,#ae th{padding:10px;font-size:12px}#ae .ae-match{font-size:12px;display:grid;grid-template-columns:1fr auto 1fr;gap:6px}}
+
 /* Mac score hub readability improvements */
 .gamewide .ld-board .ld-head{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;padding:10px 8px;font-size:14px;font-weight:800}
 .gamewide .ld-board .fantasyversus .playerline{align-items:stretch}
@@ -277,6 +312,9 @@ function tablePage(embedded=false){return (embedded?'':`<div class="controls"><b
 function render(){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='teams'){$('#view').innerHTML=`<h2>All teams</h2><div class="controls"><input placeholder="Find a team…" oninput="filterTeams(this.value)"></div><div class="grid" id="teamgrid">${T.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(t=>`<button class="teamcard" data-name="${esc(t.name.toLowerCase())}" onclick="team='${t.id}';tab='players';query='';pos='ALL';render()">${t.logo?`<img src="${esc(t.logo)}" onerror="this.style.display='none'">`:''}<span><strong>${esc(t.name)}</strong><div class="muted small">${t.w}-${t.l} · ${P.filter(p=>p.tid===t.id).length} players</div></span></button>`).join('')}</div>`}else if(tab==='rules'){$('#view').innerHTML=`<h2>Fantasy scoring rules</h2><p class="muted">All position groups score from recorded player statistics. These are custom AFA fantasy points, not official Sleeper scoring. Defensive, offensive-line, and special-teams stats are intentionally included.</p>${Object.entries(D.meta.rules).map(([k,v])=>`<div class="panel" style="margin:10px 0"><strong>${esc(k.toUpperCase())}</strong><div class="note">${Object.entries(v).map(([s,n])=>`${esc(s)}: ${n>0?'+':''}${n}`).join(' · ')}</div></div>`).join('')}<div class="note">${D.meta.scoringVersion==='V2'?'AFA Fantasy V2 — live scoring. PPG = total points divided by team games played. Position multipliers apply to all recorded scoring events for that player. Punting gross distance = 0.25 × (gross yards − 35 × punts), if both fields are recorded. Kicking distance bonuses are added to the 3-point FG base. Blocked field goals retain the block penalty; additional distance-specific miss penalties are withheld when blocked distance is unknown. Invalid 20+ run counts exceeding recorded carries receive no bonus. Missing statistics are not inferred.':'Saved snapshot — original V1 scoring until live data is available. The older saved backup lacks raw fields required to calculate V2 accurately.'} Scores can be negative. Unmatched player/game records are not invented.</div>`}else{$('#view').innerHTML=`<h2>${tab==='leaders'?'Fantasy leaderboard':'League player directory'}</h2><p class="muted">Every position counts. Tap a player to open a profile with weekly points, breakdowns, hype and league coverage.</p>`+tablePage();renderTable()}}
 function filterTeams(v){document.querySelectorAll('.teamcard').forEach(e=>e.style.display=e.dataset.name.includes(v.toLowerCase())?'':'none')}
 function openPlayer(id){let p=P.find(x=>x.id===id);if(!p)return;let t=teamMap[p.tid]||{};let g=p.games.slice().sort((a,b)=>a.week-b.week),max=Math.max(1,...g.map(x=>Math.max(0,x.score)));let season=p.seasonStats||{};let statlines=Object.entries(season).filter(([k,v])=>v&&typeof v==='object'&&!Array.isArray(v)).map(([cat,v])=>`<div class="news"><b>${esc(cat.toUpperCase())}</b><div class="note">${Object.entries(v).filter(([k,n])=>typeof n==='number'&&n!==0).map(([k,n])=>`${esc(k)}: ${n}`).join(' · ')||'No nonzero stats'}</div></div>`).join('');$('#modal').innerHTML=`<button class="close" onclick="closeModal()">✕</button><div class="hero"><div class="avatar">${p.photo?`<img src="${esc(p.photo)}" onerror="this.parentNode.textContent='${esc(p.pos)}'">`:esc(p.pos)}</div><div><div class="muted small">${esc(p.team)} · ${esc(p.pos)} · ${esc(p.class)}</div><h2>${esc(p.name)}</h2><div class="muted small">${esc(p.dev)} development · ${esc(t.w)}-${esc(t.l)} team record</div></div></div><div class="numbers"><div class="number"><span class="small muted">FANTASY PTS</span><strong>${teamGP(p)?num(p.points):'—'}</strong></div><div class="number"><span class="small muted">PTS / TEAM GAME</span><strong>${playerPPG(p)!==null?num(playerPPG(p)):'—'}</strong></div><div class="number"><span class="small muted">HYPE / 10</span><strong>${p.hype??'—'}</strong></div><div class="number"><span class="small muted">OVERALL</span><strong>${p.ovr??'—'}</strong></div><div class="number"><span class="small muted">POSITION PCTL</span><strong>${p.rankPct??'—'}${p.rankPct!=null?'%':''}</strong></div><div class="number"><span class="small muted">TEAM GAMES</span><strong>${teamGP(p)}</strong></div></div><h3 class="sectiontitle">Weekly fantasy points</h3>${g.length?`<div class="bars">${g.map(x=>`<div class="barcol"><div class="bar" style="height:${Math.max(3,Math.max(0,x.score)/max*115)}px"></div><div class="barlabel">W${x.week}<br>${num(x.score)}</div></div>`).join('')}</div>${g.map(x=>`<div class="news"><strong>Week ${x.week} · vs ${esc(x.opponent)} · ${x.won?'W':'L'} · ${num(x.score)} pts</strong><div class="note">${Object.entries(x.parts).map(([k,v])=>`${esc(k)} ${num(v)}`).join(' · ')||'No scored categories'}</div></div>`).join('')}`:'<p class="muted">No matching game box score was found. No fantasy points have been assigned.</p>'}<h3 class="sectiontitle">Season statistics</h3>${statlines||'<p class="muted">No season statistics available.</p>'}<h3 class="sectiontitle">Player news & buzz</h3>${p.news.length?p.news.map(x=>`<div class="news"><div class="muted small">${esc(x.source)} · Week ${x.week}</div>${esc(x.text)}</div>`).join(''):'<div class="news muted">No player-specific posts found in the imported AFA social feed. No news has been invented.</div>'}<div class="note">PPG = total fantasy points ÷ games completed by the player's team, including weeks when the player recorded no fantasy points. Weekly logs only show matched player box scores. Season statistics can include entries not matched to a box score.</div>`;$('#overlay').classList.add('show')}
+const analyticsNav=document.createElement('button');
+analyticsNav.dataset.tab='analytics';analyticsNav.textContent='Analytics';
+document.querySelector('nav button[data-tab="rules"]').before(analyticsNav);
 const recordNav=document.createElement('button');
 recordNav.dataset.tab='records';
 recordNav.innerHTML='◇ <span>Records</span>';
@@ -318,7 +356,7 @@ function teamDetail(g){const [a,b]=g.sides;const keys=[...new Set([...Object.key
 function recapDetail(g){return g.recap?`<h3>Game recap</h3><div class="news" style="white-space:pre-wrap">${esc(g.recap)}</div>`:'<div class="empty">No recap was included in this game.</div>'}
 // Use recorded football stats independently of fantasy scoring and roster matches.
 function leaderStats(cat,row){
-  const keys={passing:['yards','comp','attempts','tD','iNT'],rushing:['yards','carries','tD'],receiving:['yards','receptions','tD','drops'],blocking:['pancakes','sacksAllowed'],kicking:['fGM','fGA'],punting:['punts','netYards'],kickReturn:['yards'],puntReturn:['yards'],defense:['sack','solo','assists','iNT','deflections','iNTYards','tFL']}[cat];
+  const keys={passing:['yards','comp','attempts','tD','iNT'],rushing:['yards','carries','tD','20+'],receiving:['yards','receptions','tD','drops','long'],blocking:['pancakes','sacksAllowed'],kicking:['fGM','fGA'],punting:['punts','netYards'],kickReturn:['yards'],puntReturn:['yards'],defense:['sack','solo','assists','iNT','deflections','iNTYards','tFL','fF']}[cat];
   if(!keys)return;
   const out={};
   for(const key of keys){
@@ -493,14 +531,14 @@ function applyLive(raw){
  updateStats=function(){$('#stats').innerHTML=[['PLAYERS',P.length.toLocaleString()],['TEAMS',T.length],['COMPLETED GAMES',D.meta.games],['PLAYERS WITH BOX SCORES',P.filter(p=>p.games.length).length.toLocaleString()]].map(x=>`<div class="stat"><span class="muted small">${x[0]}</span><strong>${x[1]}</strong></div>`).join('')};
  updateStats();
  // Preserve the current reading position when live data rebuilds the view.
- const scrollNodes=[...document.querySelectorAll('#view .tablewrap,#view .afa-team-top-list,#view .scorebar')];
+ const scrollNodes=[...document.querySelectorAll('#view .tablewrap,#view .afa-team-top-list,#view .scorebar,#ae .ae-scroll,#ae .ae-nav')];
  const scrollPositions=scrollNodes.map(el=>({top:el.scrollTop,left:el.scrollLeft}));
  const pageX=window.scrollX,pageY=window.scrollY;
  const overlay=document.getElementById('overlay');
  const overlayTop=overlay?overlay.scrollTop:0;
  render();
  if(overlay?.classList.contains('show') && overlay.querySelector('.ld-board') && scores.some(g=>g.id===openGameId && g.played))openScoreHub(openGameId,gameMode);
- const rebuilt=[...document.querySelectorAll('#view .tablewrap,#view .afa-team-top-list,#view .scorebar')];
+ const rebuilt=[...document.querySelectorAll('#view .tablewrap,#view .afa-team-top-list,#view .scorebar,#ae .ae-scroll,#ae .ae-nav')];
  rebuilt.forEach((el,i)=>{if(scrollPositions[i]){el.scrollTop=scrollPositions[i].top;el.scrollLeft=scrollPositions[i].left;}});
  window.scrollTo(pageX,pageY);
  if(overlay)overlay.scrollTop=overlayTop;
@@ -959,7 +997,7 @@ if (location.protocol === 'file:') {liveState('fallback','Local preview · publi
               '<p>'+esc(t.abbr)+' · '+t.w+'–'+t.l+' · '+m.games+' completed game'+(m.games===1?'':'s')+'</p></div>'+
           '</div>'+
         '</div>'+
-        hubTabs()+
+        hubTabs()+(/^FCS/.test(t.abbr)?'':'<button class="btn" data-ae-team="'+esc(t.id)+'">Team analytics ↗</button>')+
         (hubPage==='Roster'?tablePage(true):
          hubPage==='Records'?recordBook(t):
          hubPage==='Schedule'?scheduleHTML():
@@ -1110,8 +1148,399 @@ if (location.protocol === 'file:') {liveState('fallback','Local preview · publi
     target.scrollIntoView({block:'start'});
   });
 
+// All evaluations operate on the hub's normalized data, without modifying it.
+function createAFAEngine(D,positions){
+ const valid=Number.isFinite, sum=a=>a.reduce((s,v)=>s+v,0), clean=a=>a.filter(valid),
+ avg=a=>clean(a).length?sum(clean(a))/clean(a).length:null,
+ sd=a=>clean(a).length>1?Math.sqrt(avg(clean(a).map(v=>(v-avg(a))**2))):null,
+ ratio=(a,b,m=1)=>valid(a)&&b>0?a*m/b:null,
+ clamp=(v,l,h)=>Math.max(l,Math.min(h,v)),yr=+D.meta.currentYear||2025;
+ const schools=D.teams, people=new Map(D.players.map(p=>[p.id,p])), rosters={}, conf={};
+ for(const [name,ids] of Object.entries(D.meta.conferences||{}))for(const code of ids)conf[code==='SYR'?'CUSE':code]=({'Big Ten':'Big 10','Pac-12':'PAC 12',Independent:'Independents'})[name]||name;
+ for(const p of D.players)(rosters[p.tid]??=[]).push(p);
+ const games=D.scores.filter(g=>+g.year===yr&&g.sides.length===2).slice().sort((a,b)=>a.week-b.week);
+ const final=g=>g.played&&g.sides.every(s=>valid(s.score))&&g.sides.some(s=>s.tid===g.winnerTid&&s.score>g.sides.find(o=>o!==s).score);
+ const finals=games.filter(final), weeks=[...new Set(finals.map(g=>g.week))], cache=new Map();
+ const units=[
+ ['QB',['QB'],1,{},[1]],['HB / FB',['HB'],3,{},[.6,.25,.15]],
+ ['WR / TE',['WR','TE'],6,{WR:3,TE:1},[.25,.2,.18,.15,.12,.1]],
+ ['OL',['OT','OG','C'],5,{OT:2,OG:2,C:1}],['DL',['DT','EDGE'],4,{DT:2,EDGE:2}],
+ ['LB',['OLB','MLB'],4,{},[.35,.3,.2,.15]],['DB',['CB','FS','SS'],7,{CB:3,FS:1,SS:1},[.2,.18,.16,.14,.12,.11,.09]],['K / P',['K','P'],2,{K:1,P:1}]];
+ function select(t){
+  return units.map(([name,groups,n,min,w])=>{
+   const pool=(rosters[t.id]||[]).filter(p=>groups.includes(p.group)&&+p.ovr>0).sort((a,b)=>b.ovr-a.ovr);
+   let picks=[],missing=[];
+   for(const [pos,q] of Object.entries(min)){
+    const got=pool.filter(p=>p.group===pos).slice(0,q);picks.push(...got);if(got.length<q)missing.push(pos)
+   }
+   if(sum(Object.values(min))<n)picks.push(...pool.filter(p=>!picks.includes(p)).slice(0,n-picks.length));
+   picks.sort((a,b)=>b.ovr-a.ovr);
+   const reserves=pool.filter(p=>!picks.includes(p)).slice(0,n);
+   return {name,groups,picks,missing,n,talent:missing.length||picks.length<n?null:sum(picks.map((p,i)=>+p.ovr*(w?w[i]:1/n))),depth:avg(reserves.map(p=>+p.ovr))}
+  })
+ }
+ const rawMetrics={pts:'Points',yd:'Offensive yards',pass:'Passing yards',rush:'Rushing yards',first:'First downs',plays:'Estimated plays',att:'Pass attempts',car:'Rush attempts',lost:'Turnovers',pen:'Penalties',py:'Penalty yards',clock:'Possession (min)',sacks:'Sacks allowed',big:'20+ yard runs',recLong:'Longest catch',pancakes:'Pancakes'};
+ const rates={ypp:['Yards / play','yd','plays'],ypc:['Yards / carry','rush','car'],ypa:['Yards / attempt','pass','att'],cmpPct:['Completion %','cmp','pa',100],third:['Third down %','made','tries',100],fourth:['Fourth down %','four','fourAtt',100],run:['Rush share %','car','plays',100],passPct:['Pass share %','att','plays',100],tempo:['Plays / possession min','plays','clock'],ppp:['Points / 100 plays','pts','plays',100],expl:['20+ rush %','big','car',100],ypr:['Yards / catch','recY','rec'],fg:['FG %','fgMade','fgAtt',100],punt:['Net yards / punt','net','punts']};
+ const labels={...rawMetrics,...Object.fromEntries(Object.entries(rates).map(([k,r])=>[k,r[0]]))};
+ function box(s){
+  const a=s.stats||{},rows=s.players||[];
+  const total=(c,k,max=false)=>{
+   const b=rows.map(p=>p.leaders?.[c]).filter(Boolean);
+   return b.length&&b.every(r=>valid(r[k]))?(max?Math.max(...b.map(r=>r[k])):sum(b.map(r=>r[k]))):null
+  };
+  const pa=total('passing','attempts'),cmp=total('passing','comp'),passing=total('passing','yards'),runs=total('rushing','yards');
+  const flag=valid(a.totalOffense)&&(!valid(a.rushYards)||!valid(a.passingYards)||a.rushYards+a.passingYards!==a.totalOffense);
+  const resolved=flag&&valid(passing)&&valid(runs)&&passing+runs===a.totalOffense;
+  const pass=flag?(resolved?passing:null):a.passingYards,rush=flag?(resolved?runs:null):a.rushYards;
+  const passOK=valid(pa)&&passing===pass&&(!valid(a.passAttempts)||pa===a.passAttempts);
+  const att=a.passAttempts??(passOK?pa:null),car=a.rushAttempts??(valid(runs)&&runs===rush?total('rushing','carries'):null);
+  const time=valid(a.possMinutes)&&valid(a.possSeconds)&&a.possSeconds<60?a.possMinutes+a.possSeconds/60:null;
+  return {pts:s.score,yd:a.totalOffense,pass,rush,flag,resolved,passing,runs,first:a.firstDowns,att,car,plays:valid(att)&&valid(car)?att+car:null,
+   cmp:passOK&&valid(cmp)&&cmp<=pa?cmp:null,pa,tries:a['3rdDownAtt'],made:a['3rdDownConv'],four:a['4thDownConv'],fourAtt:a['4thDownAtt'],lost:a.turnovers,pen:a.penalties,py:a.penaltyYards,clock:time,
+   sacks:total('blocking','sacksAllowed'),pancakes:total('blocking','pancakes'),big:total('rushing','20+'),recLong:total('receiving','long',true),rec:total('receiving','receptions'),recY:total('receiving','yards'),fgMade:total('kicking','fGM'),fgAtt:total('kicking','fGA'),net:total('punting','netYards'),punts:total('punting','punts'),
+   sack:total('defense','sack'),tfl:total('defense','tFL'),ff:total('defense','fF'),pd:total('defense','deflections'),int:total('defense','iNT')}
+ }
+ const boxes=new Map(finals.flatMap(g=>g.sides.map(s=>[s,box(s)])));
+ function aggregate(lines){
+  let result={};
+  for(const k in rawMetrics){const v=clean(lines.map(x=>x[k]));result[k]={v:avg(v),n:v.length}}
+  for(const [k,[,a,b,m]] of Object.entries(rates)){
+   const v=lines.filter(x=>valid(x[a])&&x[b]>0&&(!(m===100&&k!=='ppp')||x[a]<=x[b]));
+   result[k]={v:ratio(sum(v.map(x=>x[a])),sum(v.map(x=>x[b])),m),n:v.length}
+  }
+  return result
+ }
+ function rank(list,fn,lower=false){
+  const rows=list.map(x=>[x,fn(x)]).filter(r=>valid(r[1])).sort((a,b)=>(lower?-1:1)*(a[1]-b[1])*-1);
+  const out=new Map();let i=0;
+  while(i<rows.length){
+   let j=i+1;while(j<rows.length&&Math.abs(rows[j][1]-rows[i][1])<1e-8)j++;
+   const pct=rows.length===1?50:100*(1-(i+j-1)/2/(rows.length-1));
+   for(let n=i;n<j;n++)out.set(rows[n][0],{rank:i+1,pct,count:rows.length});i=j
+  }return out
+ }
+ const base=schools.map(t=>({...t,conf:conf[t.abbr]||'',fcs:/^FCS/.test(t.abbr),units:select(t)}));
+ function season(through=Infinity){
+  if(cache.has(through))return cache.get(through);
+  const teams=base.map(t=>({...t,units:t.units.map(u=>({...u})),lines:[],players:{},tags:[],facts:[],fpa:{},idx:{}})),by=Object.fromEntries(teams.map(t=>[t.id,t])),league=teams.filter(t=>!t.fcs);
+  const used=finals.filter(g=>g.week<=through);
+  for(const g of used)for(const [i,s] of g.sides.entries()){
+   const o=g.sides[1-i],t=by[s.tid];if(!t||!by[o.tid])continue;
+   const scores={},fpts={};
+   for(const p of s.players){
+    const person=people.get(p.id);if(!valid(p.pts)||!person)continue;
+    scores[p.id]=p.pts;fpts[person.group]=(fpts[person.group]||0)+p.pts;
+    const v=t.players[p.id]??={id:p.id,name:person.name,pos:person.group,points:0};v.points+=p.pts
+   }
+   t.lines.push({id:g.id,w:g.week,opp:o.tid,site:g.homeTid===t.id?'H':g.homeTid===o.tid?'A':'?',win:g.winnerTid===t.id,conf:g.conf,a:boxes.get(s),b:boxes.get(o),scores,fpts,margin:s.score-o.score})
+  }
+  const record=ls=>[ls.filter(l=>l.win).length,ls.filter(l=>!l.win).length].join('–');
+  for(const t of teams){
+   const L=t.lines;t.gp=L.length;t.record=record(L);t.home=record(L.filter(l=>l.site==='H'));t.away=record(L.filter(l=>l.site==='A'));t.cr=record(L.filter(l=>l.conf));
+   t.o=aggregate(L.map(l=>l.a));t.d=aggregate(L.map(l=>l.b));
+   t.talent=t.units.filter(u=>valid(u.talent)).length>=6?avg(t.units.map(u=>u.talent)):null;t.depth=avg(t.units.map(u=>u.depth));
+   t.margin=avg(L.map(l=>l.margin));t.swing=sd(L.map(l=>l.margin));t.turn=avg(L.filter(l=>valid(l.b.lost)&&valid(l.a.lost)).map(l=>l.b.lost-l.a.lost));
+   t.havoc=avg(L.filter(({a})=>[a.tfl,a.ff,a.pd,a.int].every(valid)).map(({a})=>a.tfl+a.ff+a.pd+a.int));
+   t.list=Object.values(t.players).sort((a,b)=>b.points-a.points);
+   for(const p of t.list){
+    p.ppg=p.points/t.gp;let scores=L.map(l=>l.scores[p.id]??0);
+    p.recent=avg(scores.slice(-3));p.floor=Math.min(...scores);p.ceiling=Math.max(...scores);p.spread=sd(scores);
+    p.share=ratio(p.points,sum(t.list.map(x=>x.points)),100)
+   }
+   for(const u of t.units)u.prod=avg(L.map(l=>{let v=clean(u.groups.map(k=>l.fpts[k]));return v.length?sum(v):null}));
+   for(const k of positions){
+    const samples=clean(L.map(l=>by[l.opp].lines.find(r=>r.id===l.id)?.fpts[k]));
+    t.fpa[k]={v:avg(samples),n:samples.length}
+   }
+  }
+  function index(k,fn,low=false){
+   const m=rank(league,fn,low);
+   for(const t of league)t.idx[k]={v:fn(t),...m.get(t)}
+  }
+  for(const side of ['o','d'])for(const key in labels){
+   const fn=t=>t[side][key].v,low=['lost','pen','py','sacks'].includes(key)!==(side==='d');
+   const r=rank(league,fn,low),mean=avg(league.map(fn));
+   for(const c of new Set(league.map(t=>t.conf))){
+    const sub=league.filter(t=>t.conf===c),cr=rank(sub,fn,low);
+    for(const t of sub)Object.assign(t[side][key],r.get(t),{mean,cr:cr.get(t)?.rank})
+   }
+  }
+  units.forEach((u,i)=>{for(const key of ['talent','prod','depth']){
+   const r=rank(league,t=>t.units[i][key]);for(const t of league)t.units[i][key+'Rank']=r.get(t)?.rank
+  }});
+  for(const k of positions){
+   const r=rank(league,t=>t.fpa[k].v,true),pr=rank(league.flatMap(t=>t.list.filter(p=>p.pos===k)),p=>p.ppg);
+   for(const t of league){Object.assign(t.fpa[k],r.get(t));for(const p of t.list)if(p.pos===k)Object.assign(p,pr.get(p))}
+  }
+  index('Talent',t=>t.talent);index('Depth',t=>t.depth);index('Havoc',t=>t.havoc);index('Consistency',t=>t.swing,true);index('Margin',t=>t.margin);index('Turnover margin',t=>t.turn);
+  const meanPts=avg(used.flatMap(g=>g.sides.map(s=>s.score)))??24;
+  for(const t of teams){
+   const L=t.lines, f=L.filter(l=>!by[l.opp].fcs);t.fbs=record(f);t.fcsGames=L.length-f.length;
+   t.weight=f.length+.25*t.fcsGames;
+   for(const l of L){
+    const opp=by[l.opp],other=opp.lines.filter(r=>r.opp!==t.id);
+    const prior=opp.fcs?-18:((opp.idx.Talent?.pct??50)-50)*.25;
+    l.strength=(sum(other.map(r=>clamp(r.margin,-35,35)))+3*prior)/(other.length+3);
+    l.baseline=other.length;
+    for(const k of ['pts','rush','pass','yd']){
+     const vs=avg(other.map(r=>r.b[k]));l[k+'Delta']=valid(vs)&&valid(l.a[k])?l.a[k]-vs:null
+    }
+   }
+   t.sos=avg(L.map(l=>l.strength));t.sov=avg(L.filter(l=>l.win).map(l=>l.strength));t.sol=avg(L.filter(l=>!l.win).map(l=>l.strength));
+   t.adjO=avg(L.map(l=>l.a.pts+l.strength/2));t.adjD=avg(L.map(l=>l.b.pts-l.strength/2));
+   t.fbsMargin=avg(f.map(l=>l.margin));
+   t.streak=0;for(const line of L.slice().reverse()){if(line.win!==L.at(-1).win)break;t.streak+=line.win?1:-1}
+   t.form=avg(L.slice(-3).map(l=>l.margin));t.remaining=games.filter(g=>!g.played&&g.sides[0].tid!==g.sides[1].tid&&g.sides.every(s=>by[s.tid])&&g.sides.some(s=>s.tid===t.id));
+  }
+  index('Schedule',t=>t.sos);index('Adjusted offense',t=>t.adjO);index('Adjusted defense',t=>t.adjD,true);
+  for(const side of ['o','d'])index(side==='o'?'Offense':'Defense',t=>avg([t.idx[side==='o'?'Adjusted offense':'Adjusted defense'].pct,...['ypp','ppp','third','lost'].map(k=>t[side][k].pct)]));
+  index('Special teams',t=>avg([t.o.fg.pct,t.o.punt.pct]));index('Discipline',t=>t.o.pen.n?avg([t.o.pen.pct,t.o.py.pct,t.o.lost.pct]):null);
+  index('Explosiveness',t=>avg([t.o.expl.pct,t.o.ypr.pct,t.o.recLong.pct]));index('Tempo',t=>t.o.tempo.v);
+  for(const t of league){
+   const I=t.idx,prior=avg([I.Talent.pct,I.Talent.pct,I.Depth.pct])??50;
+   const perf=avg([I.Offense.pct,I.Defense.pct,I.Offense.pct,I.Defense.pct,I['Special teams'].pct])??50;
+   t.power=!valid(t.talent)&&!t.gp?null:(prior*3+perf*t.weight)/(3+t.weight);
+   t.confidence=!valid(t.power)?'No data':t.gp===0?'Roster only':t.weight<2?'Very low':t.weight<4?'Low':t.weight<6?'Developing':t.weight<9?'Moderate':'Higher';
+  }
+  index('Power',t=>t.power);
+  for(const t of league){
+   const I=t.idx, tag=(test,title,why)=>{if(test)t.tags.push({title,why})};
+   const elite=x=>x?.n>=2&&x.pct>=85;
+   tag(elite(t.o.passPct),'Air Raid','Top 15% in pass share');
+   tag(elite(t.o.run)&&t.o.ypc.pct>=60,'Ground and Pound','Top 15% rush share and top 40% per carry');
+   tag(elite(t.d.pass),'No Fly Zone','Top 15% in passing yards allowed');
+   tag(elite(t.d.rush),'Brick Wall','Top 15% in rushing yards allowed');
+   tag(elite(t.d.sacks),'QB Graveyard','Top 15% in opponent sacks allowed');
+   tag(t.gp>=2&&I.Havoc.pct>=85,'Havoc Defense','Top 15% in disruptive plays');
+   tag(elite(t.o.clock)&&t.o.tempo.pct<=35&&I.Defense.pct>=70,'Haramball','Long possession, slow pace and top 30% defense');
+   tag(t.gp>=2&&I.Offense.pct>=80&&I.Defense.pct<=25,'Glass Cannon','Top 20% offense and bottom quarter defense');
+   tag(t.gp>=3&&I.Consistency.pct<=15,'Roller Coaster','Bottom 15% in margin consistency');
+   tag(t.gp>=3&&I.Talent.pct-I.Margin.pct>=40,'Underachiever','Talent exceeds margin by 40+ percentile points');
+   tag(t.gp>=2&&I.Explosiveness.pct>=85,'Explosive Offense','Top 15% explosive production');
+   tag(t.gp>=2&&I.Defense.pct<=15,'Swiss Cheese','Bottom 15% defensive efficiency');
+   tag(t.gp>=2&&I.Offense.pct>=80&&t.o.lost.pct>=80,'Surgical','Top fifth in offense and ball security');
+   tag(t.gp>=2&&t.list[0]?.share>=30,'One Man Army','One player earns at least 30% of matched points');
+   tag(t.gp>=3&&I.Margin.pct-I.Talent.pct>=40,'Overachiever','Margin exceeds talent by 40+ percentile points');
+   for(const l of t.lines){
+    if(l.rushDelta>=50)t.facts.push('W'+l.w+' vs '+by[l.opp].abbr+' · '+Math.round(l.rushDelta)+' rushing yards above their other-game allowance ('+l.baseline+' other games).');
+    if(l.win&&by[l.opp].idx.Talent?.rank+35<=I.Talent.rank)t.facts.push('W'+l.w+' · Beat '+by[l.opp].name+' by '+l.margin+' despite a talent gap of at least 35 places.')
+   }
+   if(t.list.length)t.facts.push(t.list[0].name+' leads the team with '+t.list[0].points.toFixed(2)+' fantasy points through '+t.gp+' games.');
+  }
+  for(const t of league){
+   t.remainingStrength=avg(t.remaining.map(g=>{const other=by[g.sides.find(s=>s.tid!==t.id)?.tid];return other?.fcs?null:other?.power}));
+   for(const q of t.list){
+    const values=ls=>avg(ls.map(l=>l.scores[q.id]??0));
+    q.home=values(t.lines.filter(l=>l.site==='H'));q.away=values(t.lines.filter(l=>l.site==='A'));
+    q.vsStrong=values(t.lines.filter(l=>by[l.opp].fpa[q.pos]?.pct>=75&&by[l.opp].fpa[q.pos]?.n>=2))
+   }
+  }
+  const result={teams,league,by,used,meanPts,through};cache.set(through,result);return result
+ }
+ function forecast(g,S=g.week>=weeks.at(-1)?season():season(g.week)){
+  if(S.used.some(x=>x.week>g.week||x.id===g.id))return null;
+  const [a,b]=g.sides.map(s=>S.by[s.tid]);if(!a||!b||a.fcs||b.fcs||!valid(a.talent)||!valid(b.talent))return null;
+  const trust=Math.min(a.weight,b.weight)/(Math.min(a.weight,b.weight)+3);
+  const talent=(a.idx.Talent.pct-b.idx.Talent.pct)*.24;
+  const scoring=(x,y)=>avg([x.adjO,y.adjD])??S.meanPts;
+  const perf=scoring(a,b)-scoring(b,a);
+  const edge=(x,y)=>avg(['rush','pass','ypp','third','lost','sacks'].map(k=>valid(x.o[k].pct)&&valid(y.d[k].pct)?x.o[k].pct-y.d[k].pct:null))??0;
+  const matchup=(edge(a,b)-edge(b,a))*.14;
+  const margin=(1-trust)*talent+trust*(.7*perf+.3*matchup);
+  const total=(1-trust)*2*S.meanPts+trust*(scoring(a,b)+scoring(b,a));
+  const points=[1,-1].map(n=>Math.max(0,Math.round((total+n*margin)/2)));
+  const models={Talent:talent,Performance:perf,Matchup:matchup,Composite:margin};
+  const prob=Object.fromEntries(Object.entries(models).map(([k,v])=>[k,100/(1+Math.exp(-v/10))]));
+  const inputs=[a,b].map((t,i)=>({team:t.id,name:t.name,gp:t.gp,weight:t.weight,power:t.power,talent:t.idx.Talent.pct,record:t.record,ratings:t.idx,offense:t.o,defense:t.d,
+   units:t.units.map(u=>[u.name,u.talent,u.picks.map(p=>[p.id,p.ovr])]),
+   players:t.list.slice(0,8).map(p=>{const opp=[b,a][i].fpa[p.pos];return {name:p.name,id:p.id,pos:p.pos,points:p.ppg*(1+(50-(opp?.pct??50))*.004*Math.min(1,(opp?.n||0)/4))}})}));
+  return {version:'AFA 1.0',id:g.id,year:yr,week:g.week,home:g.homeTid,inputs,points,models,prob,trust,finals:S.used.length,meanPts:S.meanPts}
+ }
+ function evaluate(f,g){
+  if(!g||!final(g)||!f.inputs.every(t=>g.sides.some(s=>s.tid===t.team)))return null;
+  const actual=f.inputs.map(t=>g.sides.find(s=>s.tid===t.team).score);
+  return {actual,mae:avg(actual.map((n,i)=>Math.abs(n-f.points[i]))),err:Math.abs(actual[0]-actual[1]-f.models.Composite),hit:f.models.Composite===0?null:Math.sign(f.models.Composite)===Math.sign(actual[0]-actual[1]),brier:(f.prob.Composite/100-+(actual[0]>actual[1]))**2}
+ }
+ return {yr,labels,units,positions,games,finals,weeks,season,forecast,evaluate,avg,valid,boxes}
+}
+const aeState={tid:'107',page:'Team stats',sort:'Power',period:'now',game:'',msg:''};
+let aeCache,aeSource;
+function aeGet(){
+ if(aeSource!==D.scores){aeCache=createAFAEngine(D,positionOrder);aeSource=D.scores}
+ return aeCache
+}
+window.afaAnalytics=aeGet;
+const aeSections=['Team stats','Efficiency','Units','Schedule','Fantasy','Identity','Forecast','History','National','Data audit'];
+const aeKey='afa.forecasts.v1.';
+function aeSaved(){
+ try{return Object.keys(localStorage).filter(k=>k.startsWith(aeKey)).map(k=>JSON.parse(localStorage.getItem(k))).filter(f=>f?.version==='AFA 1.0')}catch{return []}
+}
+function aeFile(name,data){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download=name+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+function aeDraw(){
+ const E=aeGet(),a=aeState,latest=E.season(),S=a.period==='now'?latest:E.season(+a.period),t=S.league.find(b=>b.id===a.tid)||S.league[0],V=E.valid;
+ a.tid=t.id;
+ const f=(n,d=1)=>V(n)?n.toFixed(d):'—',r=n=>n?'#'+n:'—',p=x=>V(x)?f(x,0)+'%':'—';
+ const cell=(v,cls='')=>'<td class="'+cls+'">'+v+'</td>';
+ const table=(head,rows)=>'<div class="ae-scroll"><table><thead><tr>'+head.split('|').map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>cell(x)).join('')+'</tr>').join('')+'</tbody></table></div>';
+ const note=x=>'<p class="ae-note">'+x+'</p>',head=(x,y='')=>'<h3>'+x+'</h3>'+(y?note(y):'');
+ const pill=(s,k)=>'<button type="button" data-ae="'+esc(k)+'">'+esc(s)+'</button>';
+ const opts=(k,name,items)=>'<label>'+name+'<select data-ae-input="'+k+'">'+items.map(([v,s])=>'<option value="'+esc(v)+'" '+(String(v)===String(a[k])?'selected':'')+'>'+esc(s)+'</option>').join('')+'</select></label>';
+ const bar=v=>V(v)?'<div class="ae-meter"><i style="width:'+clampPct(v)+'%"></i></div>':'';
+ const clampPct=x=>Math.min(100,Math.max(0,x));
+ const teamBtn=b=>'<button class="ae-text" data-ae-team="'+esc(b.id)+'">'+esc(b.name)+'</button>';
+ const player=q=>'<button class="ae-text" data-afa-player="'+esc(q.id)+'">'+esc(q.name)+'</button>';
+ const box=(label,value,foot)=>'<div class="ae-box"><small>'+label+'</small><strong>'+value+'</strong><span>'+foot+'</span></div>';
+ const cards=items=>'<div class="ae-cards">'+items.join('')+'</div>';
+ const score=l=>'<button class="ae-text" data-afa-game="'+esc(l.id)+'">'+(l.win?'W ':'L ')+l.a.pts+'–'+l.b.pts+'</button>';
+ const title='<div class="ae-top"><div><small>AFA &nbsp; / &nbsp; ANALYTICS &nbsp; • &nbsp; '+E.yr+'</small><h2>Team intelligence</h2></div>'+opts('tid','Program',S.league.slice().sort((x,y)=>x.name.localeCompare(y.name)).map(b=>[b.id,b.name]))+opts('period','Results through',[['now','Latest finals'],...E.weeks.map(w=>[w,'Week '+w])])+'</div>';
+ const hero='<div class="ae-band" style="--school:'+(/^#[a-f0-9]{6}$/i.test(t.color)?t.color:'#375581')+'"><div class="ae-id">'+safeLogo(t)+'<div><small>'+esc(t.conf)+' &nbsp; / &nbsp; '+t.record+' &nbsp; • &nbsp; '+t.cr+' conference</small><h2>'+esc(t.name)+'</h2></div></div><div><small>POWER INDEX</small><strong>'+f(t.power)+' <em>'+r(t.idx.Power.rank)+'</em></strong></div><div><small>CONFIDENCE</small><strong>'+t.confidence+'</strong></div></div>';
+ const nav='<div class="ae-nav">'+aeSections.map(k=>'<button data-ae-page="'+k+'" aria-pressed="'+(a.page===k)+'">'+k+'</button>').join('')+'</div>';
+ let out='';
+ if(a.page==='Team stats'){
+  const leaders=[['Passing','passing','yards'],['Rushing','rushing','yards'],['Receiving','receiving','yards'],['Blocking','blocking','pancakes'],['Sacks','defense','sack'],['Tackles','defense','tackles'],['Deflections','defense','deflections'],['Interceptions','defense','iNT']];
+  const sides=S.used.flatMap(g=>g.sides.filter(s=>s.tid===t.id));
+  out=cards(leaders.map(([name,c,k])=>{
+   let totals=new Map();
+   for(const s of sides)for(const q of s.players){const v=q.leaders?.[c]?.[k];if(q.id&&V(v))totals.set(q.id,(totals.get(q.id)??0)+v)}
+   const top=t.list.filter(q=>totals.has(q.id)).sort((x,y)=>totals.get(y.id)-totals.get(x.id))[0];
+   return box(name,top?+totals.get(top.id).toFixed(2):'—',top?player(top):'No line')
+  }))+head('Offense & opponent production','Per-game means or pooled rates. Each side shows national rank, conference rank and games covered. Defensive columns show what opponents recorded. Percentages use matching opportunities only.')+
+  table('Metric|Offense|Natl|Conf|GP|Opponents|Natl|Conf|GP|League offense',Object.entries(E.labels).map(([k,label])=>[label,...[t.o[k],t.d[k]].flatMap(x=>[f(x.v,2),r(x.rank),r(x.cr),x.n+'/'+t.gp]),f(t.o[k].mean,2)]))
+ }else if(a.page==='Efficiency'){
+  out=head('Performance profile','Percentiles compare schools with qualifying data. Higher is better for performance, faster for tempo and tougher for schedule.')+table('Measure|Value|National|Percentile|Distribution',Object.entries(t.idx).map(([k,x])=>[k,f(x.v,2),x.rank?r(x.rank)+' / '+x.count:'—',p(x.pct),bar(x.pct)]))+
+  note('Offense and defense average percentiles for adjusted scoring, yards per play, points per 100 plays, third downs and turnovers where available. Havoc counts TFL, forced fumbles, deflections and interceptions. Sacks are not added separately to TFL. Consistency uses margin standard deviation. Explosiveness uses long rush rate, yards per catch and average longest catch. See Data audit for limitations.')
+ }else if(a.page==='Units'){
+  out=head('Eight position units','Talent uses OVR. Production uses the full unit’s matched fantasy points per covered game. Depth averages the next group of reserves. Select a unit below to inspect its lineup.')+
+  table('Unit|Talent|Rank|Production|Rank|Depth|Rank|Places gained',t.units.map(u=>[u.name,f(u.talent),r(u.talentRank),f(u.prod),r(u.prodRank),f(u.depth),r(u.depthRank),u.talentRank&&u.prodRank?u.talentRank-u.prodRank:'—']))+
+  t.units.map(u=>'<details><summary>'+u.name+' · '+u.picks.length+' / '+u.n+(u.missing.length?' · Missing '+u.missing.join(', '):'')+'</summary>'+table('Player|Position|OVR',u.picks.map(q=>[player(q),esc(q.pos),esc(q.ovr)]))+'</details>').join('')+
+  note('HB / FB weights 60–25–15. WR / TE requires 3 WR and 1 TE. OL requires 2 OT, 2 OG and 1 C. DL uses 2 DT and 2 EDGE. DB requires 3 CB, 1 FS and 1 SS. Team talent requires at least six complete units. The current roster is used for all views.')
+ }else if(a.page==='Schedule'){
+  out=cards([box('Schedule',f(t.sos),'Opponent strength'),box('Wins',f(t.sov),'Strength of victory'),box('Losses',f(t.sol),'Strength of losses'),box('FBS record',t.fbs,t.fcsGames+' FCS games')])+
+  head('Opponent adjustments','Each baseline excludes all meetings with this team. Yardage differences compare actual output with what that opponent allowed elsewhere. A dash means there is no comparison.')+
+  table('Week|Opponent|Result|Strength|Other GP|Rush Δ|Pass Δ|Offense Δ',t.lines.map(l=>[l.w,esc(S.by[l.opp].name),score(l),f(l.strength),l.baseline,f(l.rushDelta),f(l.passDelta),f(l.ydDelta)]))+
+  head('Remaining schedule','Average rated opponent power '+f(t.remainingStrength)+' · Upcoming home and away designations are provisional. Select an opponent to open the latest forecast.')+
+  table('Week|Matchup|Opponent power|Projection',t.remaining.map(g=>{let o=latest.by[g.sides.find(s=>s.tid!==t.id).tid];return [g.week,esc(o.name),f(o.power),E.forecast(g)?pill('Open forecast','game:'+g.id):'Insufficient roster']}))
+ }else if(a.page==='Fantasy'){
+  out=cards(t.list.slice(0,3).map(q=>box(esc(q.pos)+' · '+r(q.rank),f(q.ppg,2),player(q))))+
+  head('Fantasy points allowed','Combined fantasy points by opposing position group per game with matched lines. Rank 1 allows the fewest. Difficulty is for the opponent. Missing groups stay unknown.')+
+  table('Position|Allowed|GP|Rank|Opponent difficulty',E.positions.map(k=>{let x=t.fpa[k];return [k,f(x.v,2),x.n,r(x.rank),!V(x.pct)?'—':(x.pct>=75?'Tough':x.pct<=25?'Favorable':'Average')+(x.n<3?' · early':'')]}))+
+  head('Player performance','PPG uses team games. Range and recent form follow the same scoring convention. Share uses matched points. Tough units are top-quarter opponents in points allowed to this position with at least two covered games.')+
+  table('Player|Pos|Pos rank|PPG|Last 3|Floor|Ceiling|Std dev|Share|Home|Away|vs. tough units',t.list.map(q=>[player(q),esc(q.pos),r(q.rank),f(q.ppg,2),f(q.recent,2),f(q.floor),f(q.ceiling),f(q.spread),p(q.share),f(q.home),f(q.away),f(q.vsStrong)]))
+ }else if(a.page==='Identity'){
+  out=head('Team identities','Provisional through the first few games. Each label shows its statistical trigger.')+cards(t.tags.map(x=>box('Identity',x.title,x.why)))+(!t.tags.length?note('No identity thresholds met yet.'):'')+head('Storyline watch')+t.facts.map(x=>'<p class="ae-fact">'+esc(x)+'</p>').join('')+
+  head('Production vs. talent')+table('Unit|Production rank|Talent rank',t.units.filter(u=>u.prodRank&&u.talentRank).sort((x,y)=>(y.talentRank-y.prodRank)-(x.talentRank-x.prodRank)).map(u=>[u.name,r(u.prodRank),r(u.talentRank)]))
+ }else if(a.page==='Forecast'){
+  const choices=latest.by[t.id].remaining.filter(g=>E.forecast(g)),g=choices.find(x=>x.id===a.game)||choices[0];
+  out=head('Pregame lab · experimental','Forecasts use available finals through the scheduled week, including already completed games that week. Venue is provisional and carries no weight. Games without two rated rosters are excluded. These probabilities are uncalibrated.');
+  if(g){
+   a.game=g.id;const F=E.forecast(g),[x,y]=F.inputs,A=E.season(g.week>=E.weeks.at(-1)?Infinity:g.week).by[x.team],B=E.season(g.week>=E.weeks.at(-1)?Infinity:g.week).by[y.team];
+   const saved=aeSaved().find(s=>s.id===g.id&&s.year===E.yr);
+   out+=opts('game','Scheduled game',choices.map(v=>[v.id,'W'+v.week+' · '+v.sides.map(s=>s.abbr).join(' vs ')]))+
+   '<div class="ae-match"><div>'+esc(x.name)+'<strong>'+F.points[0]+'</strong>'+p(F.prob.Composite)+'</div><div>PROJECTED<br>WEEK '+g.week+'</div><div>'+esc(y.name)+'<strong>'+F.points[1]+'</strong>'+p(100-F.prob.Composite)+'</div></div>'+bar(F.prob.Composite)+
+   note('Projected total '+sumPoints(F)+' · Performance and matchup weight '+p(100*F.trust)+' · Listed home team '+esc(latest.by[g.homeTid]?.name||'Unknown'))+
+   table('Model|'+esc(A.abbr)+' margin|'+esc(A.abbr)+' win|'+esc(B.abbr)+' win',Object.entries(F.models).map(([k,v])=>[k,f(v),p(F.prob[k]),p(100-F.prob[k])]))+
+   note('Talent uses the OVR percentile gap. With more games, the blend shifts toward adjusted scoring (70%) and opposing statistical strengths (30%). All weights are initial estimates.')+
+   (saved?note('Locked '+esc(saved.saved)+' · Original projection '+saved.inputs.map((q,i)=>esc(q.name)+' '+saved.points[i]).join(' / ')):pill('Save pregame snapshot','save'))+
+   note('Saved in this browser only. Export your archive before moving devices or replacing a downloaded preview. A saved pick stays fixed as the current forecast updates.')+
+   [[A,B],[B,A]].map(([o,d])=>head(esc(o.abbr)+' offense vs. '+esc(d.abbr)+' defense')+table('Category|Offense|Rank|Allowed|Rank|Edge',['rush','pass','ypp','third','lost','sacks'].map(k=>{let u=o.o[k],v=d.d[k],gap=u.pct-v.pct;return [E.labels[k],f(u.v,2),r(u.rank),f(v.v,2),r(v.rank),!V(gap)?'—':Math.abs(gap)<10?'Even':esc(gap>0?o.abbr:d.abbr)]}))).join('')+
+   head('Projected fantasy points','Top eight by team-game average per school. Opponent positional adjustments grow with coverage and cap at ±20%.')+F.inputs.map(z=>table(esc(z.name)+'|Pos|Projected',z.players.map(q=>[player(q),esc(q.pos),f(q.points,2)]))).join('')
+  }else out+=note('No scheduled game with two rated rosters is available for this team.')
+  out+=note(esc(a.msg))
+ }else if(a.page==='History'){
+  const saved=aeSaved(),logs=saved.map(z=>[z,E.evaluate(z,E.games.find(g=>g.id===z.id&&+g.year===z.year))]),graded=logs.map(z=>z[1]).filter(Boolean);
+  out=head('Weekly progression','Rebuilt from corrected finals through each week with current roster ratings. These are reconstructed standings, separate from locked predictions.')+
+  table('Through|Record|Power|National|Offense|Defense|Margin',E.weeks.filter(w=>w<=S.through).map(w=>{const u=E.season(w).by[t.id];return ['W'+w,u.record,f(u.power),r(u.idx.Power.rank),r(u.idx.Offense.rank),r(u.idx.Defense.rank),f(u.margin)]}))+
+  cards([box('Home',t.home,'Completed'),box('Away',t.away,'Completed'),box('Recent margin',f(t.form),'Last three'),box('Conference',t.cr,'Recorded games')])+
+  head('Game history','Current streak '+(t.streak?(t.streak>0?'W':'L')+Math.abs(t.streak):'—')+' · FBS-only scoring margin '+f(t.fbsMargin))+table('Week|Opponent|Site|Final|Offense|Allowed|Turnovers',t.lines.map(l=>[l.w,esc(S.by[l.opp].name),l.site,score(l),f(l.a.yd,0),f(l.b.yd,0),f(l.a.lost,0)]))+
+  head('Forecast archive · all programs','Only saved predictions count. Results use the latest matching final. Lower Brier scores indicate better probability estimates.')+
+  cards([box('Graded',graded.length,saved.length+' saved'),box('Winner accuracy',p(100*(E.avg(graded.map(x=>x.hit===null?null:+x.hit))??NaN)),'Composite'),box('Score error',f(E.avg(graded.map(x=>x.mae))),'Points per side'),box('Brier',f(E.avg(graded.map(x=>x.brier)),3),'Probability error')])+
+  table('Week|Matchup|Locked|Final|Margin error|Saved',logs.map(([z,v])=>[z.week,z.inputs.map(q=>esc(q.name)).join(' / '),z.points.join('–'),v?v.actual.join('–'):'Pending',f(v?.err),esc(z.saved)]))+
+  pill('Export weekly history','weekly')+' '+pill('Export forecast archive','archive')+' <label>Restore archive<input type="file" data-ae-restore accept=".json"></label>'+note(esc(a.msg))+
+  head('Model accuracy · saved picks','Exact ties are left out of winner accuracy. Every saved probability counts toward Brier error.')+
+  table('Model|Picks|Correct|Brier',Object.keys(graded.length?logs.find(z=>z[1])[0].models:{}).filter(k=>['Performance','Talent','Matchup','Composite'].includes(k)).map(k=>{
+   const pairs=logs.filter(([z,v])=>v&&V(z.models?.[k])&&V(z.prob?.[k])),picks=pairs.filter(([z])=>z.models[k]!==0);
+   return [k,picks.length,p(100*(E.avg(picks.map(([z,v])=>+(Math.sign(z.models[k])===Math.sign(v.actual[0]-v.actual[1]))))??NaN)),f(E.avg(pairs.map(([z,v])=>(z.prob[k]/100-+(v.actual[0]>v.actual[1]))**2)),3)]
+  }))+
+  head('Historical model check','Simulation using earlier weeks only, current roster talent and corrected box scores. This is a diagnostic, excluded from the saved record.')+
+  table('Week|Games|Winner accuracy|Score error|Brier',E.weeks.filter(w=>w<=S.through).map(w=>{
+   const prior=E.season(w-1),samples=S.used.filter(g=>g.week===w).map(g=>{const z=E.forecast(g,prior);return z&&E.evaluate(z,g)}).filter(Boolean);
+   return [w,samples.length,p(100*(E.avg(samples.map(x=>x.hit===null?null:+x.hit))??NaN)),f(E.avg(samples.map(x=>x.mae))),f(E.avg(samples.map(x=>x.brier)),3)]
+  }))
+ }else if(a.page==='National'){
+  const k=a.sort;out=head('National board','Select a school to open its dashboard. Only programs with a measured value receive a rank.')+opts('sort','Rank by',Object.keys(t.idx).map(s=>[s,s]))+
+  table('Rank|School|Conference|Record|'+esc(k)+'|Percentile|Confidence',S.league.slice().sort((x,y)=>(x.idx[k].rank??999)-(y.idx[k].rank??999)).map(b=>[r(b.idx[k].rank),teamBtn(b),esc(b.conf),b.record,f(b.idx[k].v,2),bar(b.idx[k].pct),b.confidence]))
+ }else{
+  const all=S.used.flatMap(g=>g.sides),unmatched=all.flatMap(s=>s.players).filter(q=>!q.id).length;
+  const flags=S.used.flatMap(g=>g.sides.filter(s=>E.boxes.get(s).flag).map(s=>{const v=E.boxes.get(s);return ['<button class="ae-text" data-afa-game="'+esc(g.id)+'">W'+g.week+' · '+esc(s.abbr)+'</button>',f(s.stats.totalOffense,0),f(s.stats.passingYards,0),f(s.stats.rushYards,0),f(v.passing,0),f(v.runs,0),v.resolved?'Player sums':'Splits excluded']}));
+  out=head('Coverage · '+S.used.length+' finals','One game creates two team lines. Missing fields stay unknown. Explicit zeros count in averages. Rates require opportunities. The table includes FCS box scores. National rankings exclude FCS programs.')+
+  cards([box('Team lines',all.length,'Final scores'),box('Unmatched',unmatched,'Player game lines'),box('Rated rosters',S.league.filter(b=>V(b.talent)).length,'Current OVR'),box('Yardage flags',flags.length,'Split missing or inconsistent')])+
+  table('Metric|Usable lines|Coverage|Distribution',Object.keys(E.labels).map(k=>{let n=S.teams.reduce((s,b)=>s+b.o[k].n,0),pct=all.length?100*n/all.length:null;return [E.labels[k],n,p(pct),bar(pct)]}))+
+  head('Yardage review','Click a school to inspect that game. If team splits are missing or disagree with total offense, player sums are used only when both together reconcile exactly. The tracker remains unchanged.')+table('Game|Offense|Pass|Rush|Players pass|Players rush|Decision',flags)+
+  head('Reading the numbers')+note('Offense uses totalOffense. Team pass and rush attempts take priority, with player sums used only when yardage reconciles. Estimated plays add attempts without adding sacks. Completion rate pools reconciled passing lines. Red zone fields are excluded. Rates require a positive denominator. Points include returns and defensive scores.')+
+  note('Power blends talent and reserve depth with offense, defense and special teams. Three prior game equivalents stabilize early results. FCS games count one quarter toward confidence. Schedule strength uses opponent margins capped at ±35, excluding head-to-head games, with three talent-based prior games. FCS prior is −18. Half the schedule adjustment is applied to each side of scoring.')+
+  note('National comparisons use current FBS programs and equal school weights. Unit production and positional points allowed use only games with matched group entries. Historical views use today’s roster and conference mapping. No injury or snap assumptions.')+
+  pill('Download league analytics','export')
+ }
+ const local=window.afaOffline?'<details><summary>Offline snapshot · '+E.finals.length+' finals · Load updated tracker JSON</summary><label>Choose a Dynasty Tracker export<input type="file" data-ae-load accept=".json"></label>'+note('Processed in this tab only. Reload to return to the bundled snapshot. Saved forecasts use browser storage. Check game status before locking a pick.')+'<p id="ae-status"></p></details>':'';
+ document.getElementById('view').innerHTML='<section id="ae">'+title+local+hero+nav+(a.period!=='now'?note('Reconstructed through Week '+esc(a.period)+' · Current rosters. Upcoming games and forecasts use the latest schedule and finals.'):'')+'<div class="ae-body">'+out+'</div></section>';
+ function sumPoints(z){return z.points[0]+z.points[1]}
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-ae-team],[data-ae-page],[data-ae]');if(!b)return;
+ const a=aeState,E=aeGet(),op=b.dataset.ae;a.msg='';
+ if(b.dataset.aeTeam){a.tid=b.dataset.aeTeam;a.page='Team stats';a.game='';tab='analytics';afaSelectedTeam=null;render();return}
+ if(b.dataset.aePage)a.page=b.dataset.aePage;
+ else if(op.startsWith('game:')){a.game=op.slice(5);a.page='Forecast'}
+ else if(op==='weekly'){
+  const weeks=E.weeks.map(week=>({week,schools:E.season(week).league.map(t=>({id:t.id,name:t.name,record:t.record,idx:t.idx,tags:t.tags,stories:t.facts}))}));
+  aeFile('AFA-weekly-'+E.yr,{year:E.yr,generated:new Date().toISOString(),type:'reconstructed',weeks});return
+ }
+ else if(op==='archive'){aeFile('AFA-forecast-archive',aeSaved());return}
+ else if(op==='export'){
+  const s=E.season(a.period==='now'?Infinity:+a.period);
+  aeFile('AFA-analytics-'+E.yr,{year:E.yr,through:a.period,finals:s.used.length,metrics:E.labels,teams:s.league.map(({remaining,lines,players,...t})=>({...t,schedule:remaining.map(g=>g.id),games:lines.map(({scores,...l})=>l),units:t.units.map(u=>({...u,picks:u.picks.map(p=>p.id)}))}))});return
+ }else if(op==='save'){
+  const g=E.games.find(g=>g.id===a.game&&!g.played),z=g&&E.forecast(g);
+  try{if(!z)throw Error();const key=aeKey+z.year+'.'+z.id;if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify({...z,saved:new Date().toISOString()}));a.msg='Snapshot saved to History.'}
+  catch{a.msg='Could not save. Check browser storage or export your archive.'}
+ }
+ aeDraw();if(b.dataset.aePage)document.querySelector('#ae [aria-pressed="true"]')?.scrollIntoView?.({block:"nearest",inline:"nearest"})
+});
+document.addEventListener('change',async e=>{
+ if(window.afaOffline&&e.target.hasAttribute?.('data-ae-load')&&e.target.files[0]){
+  try{
+   const raw=JSON.parse(await e.target.files[0].text()),root=raw.mainDoc||raw;
+   if(!root.teams||!Array.isArray(raw.games)||!Array.isArray(raw.players)||raw.players.length<100||raw.games.length<20||!root.currentYear)throw Error();
+   const check=sourceArray(raw.games);
+   if(!check.some(g=>g.boxScore?.byTid&&g.winnerTid!=null)||!check.every(g=>g&&g.id&&g.team1Tid!=null&&g.team2Tid!=null))throw Error();
+   aeState.period='now';aeState.msg='';aeState.game='';const info=applyLive(raw);
+   liveState('fallback','Local JSON · '+info.games+' finals')
+  }catch{document.getElementById('ae-status').textContent='Unable to read that tracker export. Reload to restore the bundled snapshot.'}
+  return
+ }
+ const k=e.target.dataset?.aeInput;
+ if(k){aeState[k]=e.target.value;aeState.msg='';if(k==='tid')aeState.game='';aeDraw()}
+ if(e.target.hasAttribute?.('data-ae-restore')&&e.target.files[0]){
+  let n=0;
+  try{
+   const rows=JSON.parse(await e.target.files[0].text());
+   if(!Array.isArray(rows))throw Error();
+   for(const z of rows){
+    if(z.version!=='AFA 1.0'||!Number.isInteger(z.year)||!Number.isInteger(z.week)||typeof z.id!=='string'||!Array.isArray(z.inputs)||z.inputs.length!==2||!z.inputs.every(i=>typeof i?.name==='string'&&typeof i.team==='string')||!Array.isArray(z.points)||z.points.length!==2||![...z.points,z.models?.Composite,z.prob?.Composite].every(Number.isFinite)||!Number.isFinite(Date.parse(z.saved)))throw Error();
+    const key=aeKey+z.year+'.'+z.id;if(!localStorage.getItem(key)){localStorage.setItem(key,JSON.stringify(z));n++}
+   }aeState.msg=n+' forecasts restored. Existing picks preserved.'
+  }catch{aeState.msg='Stopped after '+n+' imports. Check archive format and storage.'}aeDraw()
+ }
+});
+
   const afaRenderBeforeTeamHub=render;
   render=function(){
+    if(tab==='analytics'){
+      document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+      aeDraw();return;
+    }
     if(tab==='leaders'){
       document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
       renderBoard();
